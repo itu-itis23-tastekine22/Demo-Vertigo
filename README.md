@@ -58,6 +58,7 @@ Key classes:
 - All UI sprites are packed into a **Sprite Atlas** (`Assets/Art/ui_atlas_main`).
 - Sprites used by the data (reward icons, wheel art, zone bar art, bomb icon) are **Addressables**. They are loaded asynchronously when the game starts and released when it ends; the run starts only after loading completes.
 - Zone bar items and reward rows are **pooled**; the zone bar keeps a fixed window of items regardless of how far the run goes.
+- The visuals follow the reference images in the case brief: a dark background with a red glow, a framed wheel with a title and subtitle per zone type, and a full-screen bomb screen.
 
 ## Configuration
 Everything is editable from the editor under `Assets/ScriptableObjects`:
