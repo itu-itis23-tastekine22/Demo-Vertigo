@@ -7,8 +7,14 @@ namespace VertigoWheel.Views
 {
     public class WheelSliceView : MonoBehaviour
     {
+        #region Serialized Fields
+
         [SerializeField, FormerlySerializedAs("iconImage")] private Image _iconImage;
         [SerializeField, FormerlySerializedAs("amountText")] private TMP_Text _amountText;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -25,17 +31,23 @@ namespace VertigoWheel.Views
         }
 #endif
 
-        public void ShowReward(Sprite icon, string amountLabel)
+        #endregion
+
+        #region Public API
+
+        public void Show(Sprite icon, int amount)
         {
             _iconImage.sprite = icon;
-            _amountText.text = amountLabel;
-            _amountText.gameObject.SetActive(true);
+
+            bool hasAmount = amount > 0;
+            _amountText.gameObject.SetActive(hasAmount);
+
+            if (hasAmount)
+            {
+                _amountText.text = AmountFormatter.Format(amount);
+            }
         }
 
-        public void ShowBomb(Sprite bombIcon)
-        {
-            _iconImage.sprite = bombIcon;
-            _amountText.gameObject.SetActive(false);
-        }
+        #endregion
     }
 }

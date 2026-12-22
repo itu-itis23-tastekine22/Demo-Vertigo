@@ -4,27 +4,43 @@ namespace VertigoWheel.Views
 {
     public static class AmountFormatter
     {
-        private const int Thousand = 1000;
-        private const int Million = 1000000;
+        #region Constants
+
+        private const int THOUSAND = 1000;
+        private const int MILLION = 1000000;
+        private const string AMOUNT_PREFIX = "x";
+        private const string THOUSAND_SUFFIX = "K";
+        private const string MILLION_SUFFIX = "M";
+        private const string ABBREVIATION_FORMAT = "0.#";
+
+        #endregion
+
+        #region Public API
 
         public static string Format(int amount)
         {
-            if (amount >= Million)
+            if (amount >= MILLION)
             {
-                return "x" + Abbreviate(amount / (float)Million) + "M";
+                return AMOUNT_PREFIX + Abbreviate(amount / (float)MILLION) + MILLION_SUFFIX;
             }
 
-            if (amount >= Thousand)
+            if (amount >= THOUSAND)
             {
-                return "x" + Abbreviate(amount / (float)Thousand) + "K";
+                return AMOUNT_PREFIX + Abbreviate(amount / (float)THOUSAND) + THOUSAND_SUFFIX;
             }
 
-            return "x" + amount.ToString(CultureInfo.InvariantCulture);
+            return AMOUNT_PREFIX + amount.ToString(CultureInfo.InvariantCulture);
         }
+
+        #endregion
+
+        #region Helpers
 
         private static string Abbreviate(float value)
         {
-            return value.ToString("0.#", CultureInfo.InvariantCulture);
+            return value.ToString(ABBREVIATION_FORMAT, CultureInfo.InvariantCulture);
         }
+
+        #endregion
     }
 }

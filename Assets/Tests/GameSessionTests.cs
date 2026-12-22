@@ -9,7 +9,13 @@ namespace VertigoWheel.Tests
     // then the spin result. Safe zones are built without consuming a value.
     public class GameSessionTests
     {
-        private const int GoldAmount = 10;
+        #region Constants
+
+        private const int GOLD_AMOUNT = 10;
+
+        #endregion
+
+        #region Setup
 
         private TestAssetFactory _factory;
         private RewardData _gold;
@@ -23,7 +29,7 @@ namespace VertigoWheel.Tests
             _factory = new TestAssetFactory();
             _gold = _factory.CreateReward("Reward_Gold", true);
 
-            WheelConfig wheel = _factory.CreateWheel("Wheel", _gold, GoldAmount);
+            WheelConfig wheel = _factory.CreateWheel("Wheel", _gold, GOLD_AMOUNT);
             ZoneTypeData normalZone = _factory.CreateZoneType("Zone_Normal", 1, 0, true, false, (1, wheel));
             ZoneTypeData safeZone = _factory.CreateZoneType("Zone_Safe", 2, 1, false, true, (2, wheel));
 
@@ -37,6 +43,10 @@ namespace VertigoWheel.Tests
             _factory.DestroyAll();
         }
 
+        #endregion
+
+        #region Run Start
+
         [Test]
         public void StartNewRun_StartsAtFirstZoneInIdleState()
         {
@@ -49,6 +59,10 @@ namespace VertigoWheel.Tests
             Assert.IsTrue(session.CanSpin);
         }
 
+        #endregion
+
+        #region Spin Results
+
         [Test]
         public void CompleteSpin_OnReward_AddsRewardAndAdvancesZone()
         {
@@ -59,7 +73,7 @@ namespace VertigoWheel.Tests
 
             Assert.AreEqual(2, session.CurrentZone);
             Assert.AreEqual(RunState.Idle, session.State);
-            Assert.AreEqual(GoldAmount, session.Inventory.Items[_gold]);
+            Assert.AreEqual(GOLD_AMOUNT, session.Inventory.Items[_gold]);
         }
 
         [Test]
@@ -102,6 +116,10 @@ namespace VertigoWheel.Tests
             Assert.IsFalse(session.CanLeave);
         }
 
+        #endregion
+
+        #region Leaving
+
         [Test]
         public void TryLeave_OnNormalZone_IsRejected()
         {
@@ -123,8 +141,12 @@ namespace VertigoWheel.Tests
 
             Assert.AreEqual(RunState.Left, session.State);
             Assert.IsTrue(session.Inventory.IsEmpty);
-            Assert.AreEqual(GoldAmount, _wallet.GetBalance(_gold.Id));
+            Assert.AreEqual(GOLD_AMOUNT, _wallet.GetBalance(_gold.Id));
         }
+
+        #endregion
+
+        #region Helpers
 
         private GameSession CreateSession(params int[] randomValues)
         {
@@ -146,5 +168,7 @@ namespace VertigoWheel.Tests
             Assert.IsTrue(session.TryStartSpin(out _));
             session.CompleteSpin();
         }
+
+        #endregion
     }
 }

@@ -6,9 +6,15 @@ namespace VertigoWheel.Core
 {
     public sealed class Wallet : IWallet
     {
+        #region Fields
+
         private readonly Dictionary<string, int> _balances;
         private readonly IWalletStorage _storage;
         private readonly IEventBus _eventBus;
+
+        #endregion
+
+        #region Constructor
 
         public Wallet(IWalletStorage storage, IEventBus eventBus)
         {
@@ -27,10 +33,18 @@ namespace VertigoWheel.Core
             _balances = storage.Load();
         }
 
+        #endregion
+
+        #region Properties
+
         public IReadOnlyDictionary<string, int> Balances
         {
             get { return _balances; }
         }
+
+        #endregion
+
+        #region Public API
 
         public int GetBalance(string itemId)
         {
@@ -48,34 +62,75 @@ namespace VertigoWheel.Core
             SaveAndNotify();
         }
 
-        public void DepositAll(IReadOnlyList<KeyValuePair<string, int>> deposits)
+        public void DepositAll(IReadOnlyList<WalletDeposit> deposits)
         {
             if (deposits.Count == 0)
             {
                 return;
             }
 
-            for (int i = 0; i < deposits.Count; i++)
+            for (int depositIndex = 0; depositIndex < deposits.Count; depositIndex++)
             {
-                AddToBalance(deposits[i].Key, deposits[i].Value);
+                WalletDeposit deposit = deposits[depositIndex];
+                AddToBalance(deposit.ItemId, deposit.Amount);
             }
 
             SaveAndNotify();
         }
 
+        public bool TrySpend(string itemId, int amount)
+        {
+            ValidateItemId(itemId);
+            ValidateAmount(amount);
+
+            int balance = GetBalance(itemId);
+
+            if (balance < amount)
+            {
+                return false;
+            }
+
+            int remainingBalance = balance - amount;
+
+            if (remainingBalance == 0)
+            {
+                _balances.Remove(itemId);
+            }
+            else
+            {
+                _balances[itemId] = remainingBalance;
+            }
+
+            SaveAndNotify();
+            return true;
+        }
+
+        #endregion
+
+        #region Helpers
+
         private void AddToBalance(string itemId, int amount)
+        {
+            ValidateItemId(itemId);
+            ValidateAmount(amount);
+
+            _balances[itemId] = GetBalance(itemId) + amount;
+        }
+
+        private static void ValidateItemId(string itemId)
         {
             if (string.IsNullOrEmpty(itemId))
             {
                 throw new ArgumentException("Item id cannot be empty.", nameof(itemId));
             }
+        }
 
+        private static void ValidateAmount(int amount)
+        {
             if (amount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(amount), "Deposit amount must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be positive.");
             }
-
-            _balances[itemId] = GetBalance(itemId) + amount;
         }
 
         private void SaveAndNotify()
@@ -83,5 +138,7 @@ namespace VertigoWheel.Core
             _storage.Save(_balances);
             _eventBus.Publish(new WalletChangedEvent());
         }
+
+        #endregion
     }
 }

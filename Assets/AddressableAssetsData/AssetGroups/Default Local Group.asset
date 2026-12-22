@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: 
+  m_GroupName: Default Local Group
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 362e1d5e49cb1423e809e1d7caa0149e
+  m_SerializeEntries:
+  - m_GUID: 28726bee2d15b4e01af5c53007c40d96
+    m_Address: Assets/Art/UI/UI_icon_chest_big_nolight.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: fe719fdb5261b4c7fbffe17d185e7fbc
+    m_Address: Assets/Art/UI/UI_icon_chest_Bronze_nolight.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 2d65fab82316f4a1ca7360adbcc3df74
+    m_Address: Assets/Art/UI/UI_icon_chest_gold_nolight.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 61e14a3fc6d38407d86777d60cb84cb6
+    m_Address: Assets/Art/UI/UI_icon_chest_silver_nolight.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 672b1d006e5cb4c15ad3f69044868bb8
+    m_Address: Assets/Art/UI/UI_icon_chest_small_noligt.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: ad6cc346113dd44689dc0ba66894a1fe
+    m_Address: Assets/Art/UI/UI_icon_chest_standart_nolight.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 5206fe2ab3a314003935c92563eb9cfc
+    m_Address: Assets/Art/UI/ui_icon_render_cons_grenade_m67.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: aba74f13164fb48a98800f9bb38c34a6
+    m_Address: Assets/Art/UI/ui_icon_render_cons_healthshot_2_regenerator.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 7d70000bae49e4a00846c8a6219b3222
+    m_Address: Assets/Art/UI/ui_icon_aviator_glasses_easter.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: cf6f69aa4c653485b9d3886da24dea3a
+    m_Address: Assets/Art/UI/ui_icon_helmet_pumpkin.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 712e8b558c71246178ff72ffdb902ca9
+    m_Address: Assets/Art/UI/UI_icon_cash.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 01dfe1ce6cf1a460a977f63c1f8b7d78
+    m_Address: Assets/Art/UI/UI_icon_gold.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: e767fa45b8cc54deb84b3c464202067f
+    m_Address: Assets/Art/UI/UI_Icons_Armor_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: e4533dbbeb4f343f4b9b79bb9aff5b64
+    m_Address: Assets/Art/UI/UI_Icons_Knife_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 23c4c9f7803e840c5801f04e932257b7
+    m_Address: Assets/Art/UI/UI_Icons_Pistol_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 0f7cb6b1e020f4bf18d9b42d178615cc
+    m_Address: Assets/Art/UI/UI_Icons_Rifle_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 02b86350259114be7a3473e3922c108f
+    m_Address: Assets/Art/UI/UI_Icons_Shotgun_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 39929909c67984d70bc60dcd041f4062
+    m_Address: Assets/Art/UI/UI_Icons_SMG_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 9a689c12911604884a511527624b0747
+    m_Address: Assets/Art/UI/UI_Icons_Sniper_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 6a243be3a34dc48e99f0e6d4b12e117d
+    m_Address: Assets/Art/UI/UI_Icons_Submachine_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 34d8e8944fc4646669635f594f6eb67b
+    m_Address: Assets/Art/UI/UI_Icons_Vest_Points.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 6c3f27c1eff1e4aa4bbdfa1826e92871
+    m_Address: Assets/Art/UI/ui_icon_mle_bayonet_easter_time.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 1fd5545564e6048e086fed3445cef043
+    m_Address: Assets/Art/UI/ui_icon_mle_bayonet_summer_vice.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: cecd36b72ad664a29b0e64cd5fe726a8
+    m_Address: Assets/Art/UI/UI_Icon_Renders_tier2_mle.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: ff4d5920ea53d4a97a20435652b482ae
+    m_Address: Assets/Art/UI/UI_Icon_Renders_tier2_rifle.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 1a8f8e0a5c1f4433a8392ac87b9c566c
+    m_Address: Assets/Art/UI/UI_Icon_Renders_tier1_shotgun.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 1833404e1a0274589ae4fcedd643bfa0
+    m_Address: Assets/Art/UI/UI_Icon_Renders_tier3_smg.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: bc6024e08d34747658210189380a198f
+    m_Address: Assets/Art/UI/UI_Icon_Renders_tier3_sniper.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 7aaf16482c21c48f5a87ce527f07859f
+    m_Address: Assets/Art/UI/ui_spin_bronze_base.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 086fc2228dec64c149705f0adde17fa5
+    m_Address: Assets/Art/UI/ui_spin_bronze_indicator.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: c7ba4ae5bee1844598a0237f28b94a32
+    m_Address: Assets/Art/UI/ui_spin_golden_base.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 1b99da3cb91e1421590ee70e1a927dff
+    m_Address: Assets/Art/UI/ui_spin_golden_indicator.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 2be3d683f37ed46ce86317274fc3d019
+    m_Address: Assets/Art/UI/ui_spin_silver_base.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: f309adef9456a46c69c5c709b903b71f
+    m_Address: Assets/Art/UI/ui_spin_silver_indicator.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 4f91f656b19264b4f8a1e46f20d096d1
+    m_Address: Assets/Art/UI/ui_card_panel_zone_coming.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: e39ce31b122f74fe993fc03cf34da767
+    m_Address: Assets/Art/UI/ui_card_panel_zone_white.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 83e1eea7fabd443a2994627834725b18
+    m_Address: Assets/Art/UI/ui_card_panel_zone_super.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: f4903febe83e74201951b688c5e20b92
+    m_Address: Assets/Art/UI/ui_card_icon_death.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  - m_GUID: 1e4a0f8bf5c104ea4b1bf74744df5942
+    m_Address: Assets/Art/Effects/ui_atlas_main.spriteatlas
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5a71c69793b6f403a86deb597baa0f31, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4a9bec90bcda44871b0b16a2042ad97c, type: 2}
+    - {fileID: 11400000, guid: 40021963efbd64bbcadee78374923bb8, type: 2}

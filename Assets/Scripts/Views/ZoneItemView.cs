@@ -8,8 +8,14 @@ namespace VertigoWheel.Views
 {
     public class ZoneItemView : MonoBehaviour
     {
+        #region Serialized Fields
+
         [SerializeField, FormerlySerializedAs("backgroundImage")] private Image _backgroundImage;
         [SerializeField, FormerlySerializedAs("numberText")] private TMP_Text _numberText;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -26,10 +32,16 @@ namespace VertigoWheel.Views
         }
 #endif
 
+        #endregion
+
+        #region Public API
+
         public void Setup(int zoneNumber, Sprite background)
         {
             _numberText.text = zoneNumber.ToString(CultureInfo.InvariantCulture);
             _backgroundImage.sprite = background;
         }
+
+        #endregion
     }
 }

@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ui_atlas_main
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: cdd1d61eb04774d44ac18cbb771d667c, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 672b1d006e5cb4c15ad3f69044868bb8, type: 3}
+  - {fileID: 21300000, guid: ff4d5920ea53d4a97a20435652b482ae, type: 3}
+  - {fileID: 21300000, guid: 02b86350259114be7a3473e3922c108f, type: 3}
+  - {fileID: 21300000, guid: 668196b0e95e0498e922f78298815575, type: 3}
+  - {fileID: 21300000, guid: bc6024e08d34747658210189380a198f, type: 3}
+  - {fileID: 21300000, guid: 760a1ee0dcd774d29bb89d908cfe65f4, type: 3}
+  - {fileID: 21300000, guid: 96902ee0733b14c94b81c4176d96a584, type: 3}
+  - {fileID: 21300000, guid: 124c8df012f1447f484261a9364bec41, type: 3}
+  - {fileID: 21300000, guid: f543498198a7d4b5eb63e7d42246534b, type: 3}
+  - {fileID: 21300000, guid: 0f7cb6b1e020f4bf18d9b42d178615cc, type: 3}
+  - {fileID: 21300000, guid: 6c3f27c1eff1e4aa4bbdfa1826e92871, type: 3}
+  - {fileID: 21300000, guid: 9a689c12911604884a511527624b0747, type: 3}
+  - {fileID: 21300000, guid: 086fc2228dec64c149705f0adde17fa5, type: 3}
+  - {fileID: 21300000, guid: aba74f13164fb48a98800f9bb38c34a6, type: 3}
+  - {fileID: 21300000, guid: 2be3d683f37ed46ce86317274fc3d019, type: 3}
+  - {fileID: 21300000, guid: 2957baa3aa4b24562a10d839a7c0aac8, type: 3}
+  - {fileID: 21300000, guid: 6a243be3a34dc48e99f0e6d4b12e117d, type: 3}
+  - {fileID: 21300000, guid: 34d8e8944fc4646669635f594f6eb67b, type: 3}
+  - {fileID: 21300000, guid: 86f2fc940041c4919822fcee72f12307, type: 3}
+  - {fileID: 21300000, guid: e767fa45b8cc54deb84b3c464202067f, type: 3}
+  - {fileID: 21300000, guid: 1fd5545564e6048e086fed3445cef043, type: 3}
+  - {fileID: 21300000, guid: 712e8b558c71246178ff72ffdb902ca9, type: 3}
+  - {fileID: 21300000, guid: c7ba4ae5bee1844598a0237f28b94a32, type: 3}
+  - {fileID: 21300000, guid: ad6cc346113dd44689dc0ba66894a1fe, type: 3}
+  - {fileID: 21300000, guid: 4f91f656b19264b4f8a1e46f20d096d1, type: 3}
+  - {fileID: 21300000, guid: 8b38b927f62d1493488902aeba1eb993, type: 3}
+  - {fileID: 21300000, guid: 83e1eea7fabd443a2994627834725b18, type: 3}
+  - {fileID: 21300000, guid: cecd36b72ad664a29b0e64cd5fe726a8, type: 3}
+  - {fileID: 21300000, guid: 23c4c9f7803e840c5801f04e932257b7, type: 3}
+  - {fileID: 21300000, guid: f19ebd08c97174ed89ca5164e0c2c9aa, type: 3}
+  - {fileID: 21300000, guid: 7aaf16482c21c48f5a87ce527f07859f, type: 3}
+  - {fileID: 21300000, guid: dd06e4885a00043c49ca9a6fef5fbd18, type: 3}
+  - {fileID: 21300000, guid: 2d65fab82316f4a1ca7360adbcc3df74, type: 3}
+  - {fileID: 21300000, guid: 175ba4d859bb84d229cbbc4bedbf801e, type: 3}
+  - {fileID: 21300000, guid: fa805ff8319f9417e9a79d9c73fa6e69, type: 3}
+  - {fileID: 21300000, guid: 39929909c67984d70bc60dcd041f4062, type: 3}
+  - {fileID: 21300000, guid: fdcfabb911f064f95a0b3d3a962d85e4, type: 3}
+  - {fileID: 21300000, guid: 1a8f8e0a5c1f4433a8392ac87b9c566c, type: 3}
+  - {fileID: 21300000, guid: 5206fe2ab3a314003935c92563eb9cfc, type: 3}
+  - {fileID: 21300000, guid: cf6f69aa4c653485b9d3886da24dea3a, type: 3}
+  - {fileID: 21300000, guid: 7d70000bae49e4a00846c8a6219b3222, type: 3}
+  - {fileID: 21300000, guid: e39ce31b122f74fe993fc03cf34da767, type: 3}
+  - {fileID: 21300000, guid: e4533dbbeb4f343f4b9b79bb9aff5b64, type: 3}
+  - {fileID: 21300000, guid: fe719fdb5261b4c7fbffe17d185e7fbc, type: 3}
+  - {fileID: 21300000, guid: f4903febe83e74201951b688c5e20b92, type: 3}
+  - {fileID: 21300000, guid: 1b99da3cb91e1421590ee70e1a927dff, type: 3}
+  - {fileID: 21300000, guid: a79ee12df035749239687f21f198b8cc, type: 3}
+  - {fileID: 21300000, guid: 1833404e1a0274589ae4fcedd643bfa0, type: 3}
+  - {fileID: 21300000, guid: 3b4a7f5e5a41e493aae9ffb39813924d, type: 3}
+  - {fileID: 21300000, guid: 65dd289ed0d0e4498a1024f3b58778b7, type: 3}
+  - {fileID: 21300000, guid: 01dfe1ce6cf1a460a977f63c1f8b7d78, type: 3}
+  - {fileID: 21300000, guid: ae6966ee75c264fa784f06bef2e1f975, type: 3}
+  - {fileID: 21300000, guid: 28726bee2d15b4e01af5c53007c40d96, type: 3}
+  - {fileID: 21300000, guid: 61e14a3fc6d38407d86777d60cb84cb6, type: 3}
+  - {fileID: 21300000, guid: 5f5ea7cff6cba49f7b57ceb306955c43, type: 3}
+  - {fileID: 21300000, guid: f309adef9456a46c69c5c709b903b71f, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - UI_icon_chest_small_noligt
+  - UI_Icon_Renders_tier2_rifle
+  - UI_Icons_Shotgun_Points
+  - ui_card_frame_12px_neutral
+  - UI_Icon_Renders_tier3_sniper
+  - UI_icon_chest_super_nolight
+  - UI_button_grey_standard
+  - ui_card_zone_map_frame
+  - ui_icon_render_t_cons_molotov
+  - UI_Icons_Rifle_Points
+  - ui_icon_mle_bayonet_easter_time
+  - UI_Icons_Sniper_Points
+  - ui_spin_bronze_indicator
+  - ui_icon_render_cons_healthshot_2_regenerator
+  - ui_spin_silver_base
+  - UI_button_orange_standard
+  - UI_Icons_Submachine_Points
+  - UI_Icons_Vest_Points
+  - ui_card_panel_zone_current
+  - UI_Icons_Armor_Points
+  - ui_icon_mle_bayonet_summer_vice
+  - UI_icon_cash
+  - ui_spin_golden_base
+  - UI_icon_chest_standart_nolight
+  - ui_card_panel_zone_coming
+  - star_glow_alpha
+  - ui_card_panel_zone_super
+  - UI_Icon_Renders_tier2_mle
+  - UI_Icons_Pistol_Points
+  - ui_card_panel_zone_current_white
+  - ui_spin_bronze_base
+  - UI_Icon_Renders_tier3_shotgun
+  - UI_icon_chest_gold_nolight
+  - ui_icon_render_cons_grenade_m26
+  - UI_Icons_Pistol_Points_
+  - UI_Icons_SMG_Points
+  - ui_card_frame_gardient
+  - UI_Icon_Renders_tier1_shotgun
+  - ui_icon_render_cons_grenade_m67
+  - ui_icon_helmet_pumpkin
+  - ui_icon_aviator_glasses_easter
+  - ui_card_panel_zone_white
+  - UI_Icons_Knife_Points
+  - UI_icon_chest_Bronze_nolight
+  - ui_card_icon_death
+  - ui_spin_golden_indicator
+  - ui_card_panel_zone_bg
+  - UI_Icon_Renders_tier3_smg
+  - ui_spin_generic_button
+  - ui_icon_render_cons_healthshot_2_neurostim
+  - UI_icon_gold
+  - ui_icon_baseball_cap_easter
+  - UI_icon_chest_big_nolight
+  - UI_icon_chest_silver_nolight
+  - ui_card_frame_4px_zone
+  - ui_spin_silver_indicator
+  m_RenderDataMap: {}
+  m_Tag: ui_atlas_main
+  m_IsVariant: 0

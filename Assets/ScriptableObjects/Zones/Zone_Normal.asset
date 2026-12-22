@@ -16,7 +16,14 @@ MonoBehaviour:
   _priority: 0
   _hasBomb: 1
   _isLeaveAllowed: 0
-  _zoneBarSprite: {fileID: 21300000, guid: 4f91f656b19264b4f8a1e46f20d096d1, type: 3}
+  _zoneBarSpriteReference:
+    m_AssetGUID: 4f91f656b19264b4f8a1e46f20d096d1
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _wheelTitle: BRONZE SPIN
+  _wheelSubtitle: Watch Out For The Bomb!
+  _titleColor: {r: 0.8901961, g: 0.60784316, b: 0.35686275, a: 1}
   _wheelTiers:
   - _startZone: 1
     _wheel: {fileID: 11400000, guid: a216a39e5f3894b8492bfbbeb948f932, type: 2}

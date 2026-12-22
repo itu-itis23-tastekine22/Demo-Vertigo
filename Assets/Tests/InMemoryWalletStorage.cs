@@ -5,13 +5,23 @@ namespace VertigoWheel.Tests
 {
     internal sealed class InMemoryWalletStorage : IWalletStorage
     {
+        #region Fields
+
         private readonly Dictionary<string, int> _savedBalances = new Dictionary<string, int>();
         private int _saveCount;
+
+        #endregion
+
+        #region Properties
 
         public int SaveCount
         {
             get { return _saveCount; }
         }
+
+        #endregion
+
+        #region Public API
 
         public Dictionary<string, int> Load()
         {
@@ -36,5 +46,7 @@ namespace VertigoWheel.Tests
 
             _saveCount++;
         }
+
+        #endregion
     }
 }

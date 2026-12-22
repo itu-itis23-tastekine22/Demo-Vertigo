@@ -6,8 +6,14 @@ namespace VertigoWheel.Data
     [Serializable]
     public class WheelTier
     {
+        #region Serialized Fields
+
         [SerializeField, Min(1)] private int _startZone = 1;
         [SerializeField] private WheelConfig _wheel;
+
+        #endregion
+
+        #region Properties
 
         public int StartZone
         {
@@ -18,5 +24,7 @@ namespace VertigoWheel.Data
         {
             get { return _wheel; }
         }
+
+        #endregion
     }
 }

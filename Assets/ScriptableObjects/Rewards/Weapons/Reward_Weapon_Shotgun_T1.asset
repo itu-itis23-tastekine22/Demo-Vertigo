@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Weapon_Shotgun_T1
   m_EditorClassIdentifier: 
-  displayName: Shotgun T1
-  rewardType: 7
-  icon: {fileID: 21300000, guid: 1a8f8e0a5c1f4433a8392ac87b9c566c, type: 3}
+  _id: 235a3f444eecb4b159455b838ccba015
+  _displayName: Shotgun T1
+  _icon: {fileID: 21300000, guid: 1a8f8e0a5c1f4433a8392ac87b9c566c, type: 3}
+  _iconReference:
+    m_AssetGUID: 1a8f8e0a5c1f4433a8392ac87b9c566c
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 0

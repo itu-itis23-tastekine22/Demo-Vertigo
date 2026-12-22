@@ -7,8 +7,14 @@ namespace VertigoWheel.Core
 {
     public sealed class RewardInventory
     {
+        #region Fields
+
         private readonly Dictionary<RewardData, int> _items = new Dictionary<RewardData, int>();
         private readonly IEventBus _eventBus;
+
+        #endregion
+
+        #region Constructor
 
         public RewardInventory(IEventBus eventBus)
         {
@@ -20,6 +26,10 @@ namespace VertigoWheel.Core
             _eventBus = eventBus;
         }
 
+        #endregion
+
+        #region Properties
+
         public IReadOnlyDictionary<RewardData, int> Items
         {
             get { return _items; }
@@ -29,6 +39,10 @@ namespace VertigoWheel.Core
         {
             get { return _items.Count == 0; }
         }
+
+        #endregion
+
+        #region Public API
 
         public void Add(RewardData reward, int amount)
         {
@@ -60,9 +74,15 @@ namespace VertigoWheel.Core
             PublishChanged();
         }
 
+        #endregion
+
+        #region Helpers
+
         private void PublishChanged()
         {
             _eventBus.Publish(new RunInventoryChangedEvent());
         }
+
+        #endregion
     }
 }

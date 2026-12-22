@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Weapon_Melee_T2
   m_EditorClassIdentifier: 
-  displayName: Melee 2
-  rewardType: 7
-  icon: {fileID: 21300000, guid: cecd36b72ad664a29b0e64cd5fe726a8, type: 3}
+  _id: 995a68d1438f04a0eb00db3355a2cea0
+  _displayName: Melee 2
+  _icon: {fileID: 21300000, guid: cecd36b72ad664a29b0e64cd5fe726a8, type: 3}
+  _iconReference:
+    m_AssetGUID: cecd36b72ad664a29b0e64cd5fe726a8
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 0

@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Vest
   m_EditorClassIdentifier: 
-  displayName: Vest_Points
-  rewardType: 4
-  icon: {fileID: 21300000, guid: 34d8e8944fc4646669635f594f6eb67b, type: 3}
+  _id: 2c67a2eabf59049f79d93c416eab2463
+  _displayName: Vest_Points
+  _icon: {fileID: 21300000, guid: 34d8e8944fc4646669635f594f6eb67b, type: 3}
+  _iconReference:
+    m_AssetGUID: 34d8e8944fc4646669635f594f6eb67b
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 1

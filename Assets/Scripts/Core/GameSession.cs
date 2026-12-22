@@ -1,25 +1,35 @@
 using System;
-using VertigoWheel.Events;
 using System.Collections.Generic;
 using VertigoWheel.Data;
+using VertigoWheel.Events;
 
 namespace VertigoWheel.Core
 {
-    public sealed class GameSession
+    public sealed class GameSession : ISpinOutcomeHandler
     {
-        private const int FirstZone = 1;
-        private const int NoPendingSlice = -1;
+        #region Constants
+
+        private const int FIRST_ZONE = 1;
+        private const int NO_PENDING_SLICE = -1;
+
+        #endregion
+
+        #region Fields
 
         private readonly WheelBuilder _wheelBuilder;
         private readonly SpinResolver _spinResolver;
         private readonly RewardInventory _inventory;
-        private readonly IEventBus _eventBus;
         private readonly IWallet _wallet;
+        private readonly IEventBus _eventBus;
 
         private int _currentZone;
         private RunState _state;
         private RuntimeWheel _currentWheel;
-        private int _pendingSliceIndex = NoPendingSlice;
+        private int _pendingSliceIndex = NO_PENDING_SLICE;
+
+        #endregion
+
+        #region Constructor
 
         public GameSession(WheelBuilder wheelBuilder, SpinResolver spinResolver, RewardInventory inventory, IWallet wallet, IEventBus eventBus)
         {
@@ -55,6 +65,10 @@ namespace VertigoWheel.Core
             _eventBus = eventBus;
         }
 
+        #endregion
+
+        #region Properties
+
         public int CurrentZone
         {
             get { return _currentZone; }
@@ -85,10 +99,14 @@ namespace VertigoWheel.Core
             get { return _state == RunState.Idle && _currentWheel.ZoneType.IsLeaveAllowed; }
         }
 
+        #endregion
+
+        #region Public API
+
         public void StartNewRun()
         {
             _inventory.Clear();
-            _currentZone = FirstZone;
+            _currentZone = FIRST_ZONE;
             EnterCurrentZone();
         }
 
@@ -96,7 +114,7 @@ namespace VertigoWheel.Core
         {
             if (!CanSpin)
             {
-                sliceIndex = NoPendingSlice;
+                sliceIndex = NO_PENDING_SLICE;
                 return false;
             }
 
@@ -115,21 +133,19 @@ namespace VertigoWheel.Core
                 throw new InvalidOperationException("CompleteSpin can only be called while the wheel is spinning.");
             }
 
-            WheelSlice landedSlice = _currentWheel.Slices[_pendingSliceIndex];
-            _pendingSliceIndex = NoPendingSlice;
+            ISliceOutcome landedSlice = _currentWheel.Slices[_pendingSliceIndex];
+            _pendingSliceIndex = NO_PENDING_SLICE;
 
-            if (landedSlice.IsBomb)
+            landedSlice.Apply(this);
+
+            if (_state == RunState.Spinning)
             {
-                EndRunWithBomb();
-                return;
+                throw new InvalidOperationException($"{landedSlice.GetType().Name} must advance the zone or end the run.");
             }
-
-            CollectReward(landedSlice);
-            AdvanceZone();
         }
 
         public bool TryLeave()
-{
+        {
             if (!CanLeave)
             {
                 return false;
@@ -141,33 +157,41 @@ namespace VertigoWheel.Core
             return true;
         }
 
-        private void BankRunRewards()
+        #endregion
+
+        #region Spin Outcome Handling
+
+        void ISpinOutcomeHandler.CollectReward(RewardData reward, int amount)
         {
-            List<KeyValuePair<string, int>> deposits = new List<KeyValuePair<string, int>>(_inventory.Items.Count);
-
-            foreach (KeyValuePair<RewardData, int> item in _inventory.Items)
-            {
-                deposits.Add(new KeyValuePair<string, int>(item.Key.Id, item.Value));
-            }
-
-            _wallet.DepositAll(deposits);
+            _inventory.Add(reward, amount);
         }
 
-        private void EndRunWithBomb()
+        void ISpinOutcomeHandler.AdvanceZone()
+        {
+            _currentZone++;
+            EnterCurrentZone();
+        }
+
+        void ISpinOutcomeHandler.EndRun()
         {
             _inventory.Clear();
             SetState(RunState.Dead);
         }
 
-        private void CollectReward(WheelSlice slice)
-        {
-            _inventory.Add(slice.Reward, slice.Amount);
-        }
+        #endregion
 
-        private void AdvanceZone()
+        #region Helpers
+
+        private void BankRunRewards()
         {
-            _currentZone++;
-            EnterCurrentZone();
+            List<WalletDeposit> deposits = new List<WalletDeposit>(_inventory.Items.Count);
+
+            foreach (KeyValuePair<RewardData, int> item in _inventory.Items)
+            {
+                deposits.Add(new WalletDeposit(item.Key.Id, item.Value));
+            }
+
+            _wallet.DepositAll(deposits);
         }
 
         private void EnterCurrentZone()
@@ -182,5 +206,7 @@ namespace VertigoWheel.Core
             _state = state;
             _eventBus.Publish(new RunStateChangedEvent(state));
         }
+
+        #endregion
     }
 }

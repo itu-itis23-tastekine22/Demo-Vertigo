@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Chest_Gold
   m_EditorClassIdentifier: 
-  displayName: Gold
-  rewardType: 6
-  icon: {fileID: 21300000, guid: 2d65fab82316f4a1ca7360adbcc3df74, type: 3}
+  _id: ec580d1a65b764aa9b58ea83bf1d0152
+  _displayName: Gold
+  _icon: {fileID: 21300000, guid: 2d65fab82316f4a1ca7360adbcc3df74, type: 3}
+  _iconReference:
+    m_AssetGUID: 2d65fab82316f4a1ca7360adbcc3df74
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 0

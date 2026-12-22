@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Weapon_SMG_T3
   m_EditorClassIdentifier: 
-  displayName: SMGT3
-  rewardType: 7
-  icon: {fileID: 21300000, guid: 1833404e1a0274589ae4fcedd643bfa0, type: 3}
+  _id: 21d5a175b243a470ab6e8227b5539139
+  _displayName: SMGT3
+  _icon: {fileID: 21300000, guid: 1833404e1a0274589ae4fcedd643bfa0, type: 3}
+  _iconReference:
+    m_AssetGUID: 1833404e1a0274589ae4fcedd643bfa0
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 0

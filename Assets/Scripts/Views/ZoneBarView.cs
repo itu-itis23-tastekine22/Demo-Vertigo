@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Pool;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using VertigoWheel.Data;
@@ -9,7 +10,14 @@ namespace VertigoWheel.Views
 {
     public class ZoneBarView : MonoBehaviour
     {
-        private const int NoHighlightedZone = -1;
+        #region Constants
+
+        private const int FIRST_ZONE = 1;
+        private const float CENTER_RATIO = 0.5f;
+
+        #endregion
+
+        #region Serialized Fields
 
         [Header("Containers")]
         [SerializeField, FormerlySerializedAs("viewport")] private RectTransform _viewport;
@@ -22,19 +30,41 @@ namespace VertigoWheel.Views
         [Header("Highlight")]
         [SerializeField, FormerlySerializedAs("currentZoneSprite")] private Sprite _currentZoneSprite;
 
-        [Header("Scroll Settings")]
-        [SerializeField, FormerlySerializedAs("zonesAhead"), Min(1)] private int _zonesAhead = 15;
+        [Header("Visible Window")]
+        [Tooltip("Zones shown before the current zone. Items outside the window are returned to the pool.")]
+        [SerializeField, Min(0)] private int _zonesBehind = 10;
+        [SerializeField, FormerlySerializedAs("zonesAhead"), Min(1)] private int _zonesAhead = 10;
+
+        [Header("Scroll")]
         [SerializeField, FormerlySerializedAs("scrollDuration"), Min(0f)] private float _scrollDuration = 0.3f;
 
-        private readonly List<ZoneItemView> _items = new List<ZoneItemView>();
+        #endregion
+
+        #region Fields
+
+        private readonly List<ZoneItemView> _activeItems = new List<ZoneItemView>();
+        private ObjectPool<ZoneItemView> _itemPool;
         private ZoneSettings _zoneSettings;
-        private int _highlightedZone = NoHighlightedZone;
+        private int _firstVisibleZone = FIRST_ZONE;
         private Tween _scrollTween;
+
+        #endregion
+
+        #region Unity Lifecycle
+
+        private void Awake()
+        {
+            _itemPool = new ObjectPool<ZoneItemView>(CreateItem, HandleItemTaken, HandleItemReleased, HandleItemDestroyed);
+        }
 
         private void OnDestroy()
         {
             KillScrollTween();
         }
+
+        #endregion
+
+        #region Public API
 
         public void Initialize(ZoneSettings zoneSettings)
         {
@@ -43,49 +73,69 @@ namespace VertigoWheel.Views
 
         public void SetCurrentZone(int zone)
         {
-            EnsureItemCount(zone + _zonesAhead);
-            RestoreHighlightedZone();
-            HighlightZone(zone);
-            ScrollToZone(zone);
-        }
-
-        private void EnsureItemCount(int requiredCount)
-        {
-            while (_items.Count < requiredCount)
-            {
-                int zoneNumber = _items.Count + 1;
-                ZoneItemView item = Instantiate(_itemPrefab, _content);
-                item.Setup(zoneNumber, GetZoneSprite(zoneNumber));
-                _items.Add(item);
-            }
-        }
-
-        private void RestoreHighlightedZone()
-        {
-            if (_highlightedZone == NoHighlightedZone)
-            {
-                return;
-            }
-
-            _items[_highlightedZone - 1].Setup(_highlightedZone, GetZoneSprite(_highlightedZone));
-            _highlightedZone = NoHighlightedZone;
-        }
-
-        private void HighlightZone(int zone)
-        {
-            _items[zone - 1].Setup(zone, _currentZoneSprite);
-            _highlightedZone = zone;
-        }
-
-        private void ScrollToZone(int zone)
-        {
-            RectTransform itemRect = (RectTransform)_itemPrefab.transform;
-            float itemWidth = itemRect.rect.width;
-            float step = itemWidth + _layoutGroup.spacing;
-            float itemCenter = _layoutGroup.padding.left + (zone - 1) * step + itemWidth * 0.5f;
-            float targetX = _viewport.rect.width * 0.5f - itemCenter;
+            int firstVisibleZone = Mathf.Max(FIRST_ZONE, zone - _zonesBehind);
+            float itemStep = GetItemStep();
 
             KillScrollTween();
+            ShiftContent((firstVisibleZone - _firstVisibleZone) * itemStep);
+
+            _firstVisibleZone = firstVisibleZone;
+            RebuildItems(zone);
+            ScrollToZone(zone, itemStep);
+        }
+
+        #endregion
+
+        #region Helpers
+
+        private void RebuildItems(int currentZone)
+        {
+            ReleaseActiveItems();
+
+            int lastVisibleZone = currentZone + _zonesAhead;
+
+            for (int zoneNumber = _firstVisibleZone; zoneNumber <= lastVisibleZone; zoneNumber++)
+            {
+                ZoneItemView item = _itemPool.Get();
+                Sprite background = GetBackground(zoneNumber, currentZone);
+                item.Setup(zoneNumber, background);
+                _activeItems.Add(item);
+            }
+        }
+
+        private void ReleaseActiveItems()
+        {
+            for (int itemIndex = 0; itemIndex < _activeItems.Count; itemIndex++)
+            {
+                _itemPool.Release(_activeItems[itemIndex]);
+            }
+
+            _activeItems.Clear();
+        }
+
+        private Sprite GetBackground(int zoneNumber, int currentZone)
+        {
+            if (zoneNumber == currentZone)
+            {
+                return _currentZoneSprite;
+            }
+
+            return _zoneSettings.GetZoneType(zoneNumber).ZoneBarSprite;
+        }
+
+        // Keeps the items visually in place when the window moves, so only the scroll tween is visible.
+        private void ShiftContent(float offset)
+        {
+            Vector2 contentPosition = _content.anchoredPosition;
+            contentPosition.x += offset;
+            _content.anchoredPosition = contentPosition;
+        }
+
+        private void ScrollToZone(int zone, float itemStep)
+        {
+            int currentItemIndex = zone - _firstVisibleZone;
+            float itemCenter = _layoutGroup.padding.left + currentItemIndex * itemStep + GetItemWidth() * CENTER_RATIO;
+            float targetX = _viewport.rect.width * CENTER_RATIO - itemCenter;
 
             _scrollTween = _content
                 .DOAnchorPosX(targetX, _scrollDuration)
@@ -93,9 +143,14 @@ namespace VertigoWheel.Views
                 .SetLink(gameObject);
         }
 
-        private Sprite GetZoneSprite(int zone)
+        private float GetItemWidth()
         {
-            return _zoneSettings.GetZoneType(zone).ZoneBarSprite;
+            return ((RectTransform)_itemPrefab.transform).rect.width;
+        }
+
+        private float GetItemStep()
+        {
+            return GetItemWidth() + _layoutGroup.spacing;
         }
 
         private void KillScrollTween()
@@ -106,5 +161,32 @@ namespace VertigoWheel.Views
                 _scrollTween = null;
             }
         }
+
+        #endregion
+
+        #region Pool Callbacks
+
+        private ZoneItemView CreateItem()
+        {
+            return Instantiate(_itemPrefab, _content);
+        }
+
+        private void HandleItemTaken(ZoneItemView item)
+        {
+            item.gameObject.SetActive(true);
+            item.transform.SetAsLastSibling();
+        }
+
+        private void HandleItemReleased(ZoneItemView item)
+        {
+            item.gameObject.SetActive(false);
+        }
+
+        private void HandleItemDestroyed(ZoneItemView item)
+        {
+            Destroy(item.gameObject);
+        }
+
+        #endregion
     }
 }

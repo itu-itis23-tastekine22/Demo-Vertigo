@@ -5,7 +5,13 @@ namespace VertigoWheel.Events
 {
     public sealed class EventBus : IEventBus
     {
+        #region Fields
+
         private readonly Dictionary<Type, Delegate> _handlers = new Dictionary<Type, Delegate>();
+
+        #endregion
+
+        #region Public API
 
         public void Subscribe<T>(Action<T> handler) where T : struct
         {
@@ -57,5 +63,7 @@ namespace VertigoWheel.Events
             Action<T> typedHandlers = (Action<T>)existingHandlers;
             typedHandlers.Invoke(eventData);
         }
+
+        #endregion
     }
 }

@@ -7,13 +7,20 @@ namespace VertigoWheel.Tests
 {
     internal sealed class TestAssetFactory
     {
+        #region Fields
+
         private readonly List<ScriptableObject> _createdAssets = new List<ScriptableObject>();
+
+        #endregion
+
+        #region Public API
 
         public RewardData CreateReward(string id, bool isScaledByZone)
         {
             RewardData reward = Create<RewardData>(id);
             SerializedObject serialized = new SerializedObject(reward);
 
+            serialized.FindProperty("_id").stringValue = id;
             serialized.FindProperty("_displayName").stringValue = id;
             serialized.FindProperty("_isScaledByZone").boolValue = isScaledByZone;
             serialized.ApplyModifiedPropertiesWithoutUndo();
@@ -27,11 +34,11 @@ namespace VertigoWheel.Tests
             SerializedObject serialized = new SerializedObject(wheel);
             SerializedProperty slices = serialized.FindProperty("_slices");
 
-            slices.arraySize = WheelConfig.RequiredSliceCount;
+            slices.arraySize = WheelConfig.REQUIRED_SLICE_COUNT;
 
-            for (int i = 0; i < slices.arraySize; i++)
+            for (int sliceIndex = 0; sliceIndex < slices.arraySize; sliceIndex++)
             {
-                SerializedProperty slice = slices.GetArrayElementAtIndex(i);
+                SerializedProperty slice = slices.GetArrayElementAtIndex(sliceIndex);
                 slice.FindPropertyRelative("_data").objectReferenceValue = reward;
                 slice.FindPropertyRelative("_amount").intValue = amount;
             }
@@ -53,11 +60,11 @@ namespace VertigoWheel.Tests
             SerializedProperty wheelTiers = serialized.FindProperty("_wheelTiers");
             wheelTiers.arraySize = tiers.Length;
 
-            for (int i = 0; i < tiers.Length; i++)
+            for (int tierIndex = 0; tierIndex < tiers.Length; tierIndex++)
             {
-                SerializedProperty tier = wheelTiers.GetArrayElementAtIndex(i);
-                tier.FindPropertyRelative("_startZone").intValue = tiers[i].StartZone;
-                tier.FindPropertyRelative("_wheel").objectReferenceValue = tiers[i].Wheel;
+                SerializedProperty tier = wheelTiers.GetArrayElementAtIndex(tierIndex);
+                tier.FindPropertyRelative("_startZone").intValue = tiers[tierIndex].StartZone;
+                tier.FindPropertyRelative("_wheel").objectReferenceValue = tiers[tierIndex].Wheel;
             }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
@@ -74,9 +81,9 @@ namespace VertigoWheel.Tests
             SerializedProperty zoneTypeList = serialized.FindProperty("_zoneTypes");
             zoneTypeList.arraySize = zoneTypes.Length;
 
-            for (int i = 0; i < zoneTypes.Length; i++)
+            for (int zoneTypeIndex = 0; zoneTypeIndex < zoneTypes.Length; zoneTypeIndex++)
             {
-                zoneTypeList.GetArrayElementAtIndex(i).objectReferenceValue = zoneTypes[i];
+                zoneTypeList.GetArrayElementAtIndex(zoneTypeIndex).objectReferenceValue = zoneTypes[zoneTypeIndex];
             }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
@@ -85,13 +92,17 @@ namespace VertigoWheel.Tests
 
         public void DestroyAll()
         {
-            for (int i = 0; i < _createdAssets.Count; i++)
+            for (int assetIndex = 0; assetIndex < _createdAssets.Count; assetIndex++)
             {
-                Object.DestroyImmediate(_createdAssets[i]);
+                Object.DestroyImmediate(_createdAssets[assetIndex]);
             }
 
             _createdAssets.Clear();
         }
+
+        #endregion
+
+        #region Helpers
 
         private T Create<T>(string name) where T : ScriptableObject
         {
@@ -100,5 +111,7 @@ namespace VertigoWheel.Tests
             _createdAssets.Add(asset);
             return asset;
         }
+
+        #endregion
     }
 }

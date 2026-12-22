@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Shotgun
   m_EditorClassIdentifier: 
-  displayName: Shotgun_Points
-  rewardType: 3
-  icon: {fileID: 21300000, guid: 02b86350259114be7a3473e3922c108f, type: 3}
+  _id: e5d24c4fdc63243ea9c681735c42a168
+  _displayName: Shotgun_Points
+  _icon: {fileID: 21300000, guid: 02b86350259114be7a3473e3922c108f, type: 3}
+  _iconReference:
+    m_AssetGUID: 02b86350259114be7a3473e3922c108f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 1

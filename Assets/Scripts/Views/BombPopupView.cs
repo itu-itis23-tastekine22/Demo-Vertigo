@@ -8,6 +8,8 @@ namespace VertigoWheel.Views
 {
     public class BombPopupView : MonoBehaviour
     {
+        #region Serialized Fields
+
         [Header("UI Elements")]
         [SerializeField, FormerlySerializedAs("giveUpButton")] private Button _giveUpButton;
         [SerializeField, FormerlySerializedAs("popupRoot")] private RectTransform _popupRoot;
@@ -15,8 +17,16 @@ namespace VertigoWheel.Views
         [Header("Animation Settings")]
         [SerializeField, FormerlySerializedAs("showDuration"), Min(0f)] private float _showDuration = 0.3f;
 
+        #endregion
+
+        #region Fields
+
         private IEventBus _eventBus;
         private Tween _showTween;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -43,6 +53,10 @@ namespace VertigoWheel.Views
             KillShowTween();
         }
 
+        #endregion
+
+        #region Public API
+
         public void Initialize(IEventBus eventBus)
         {
             _eventBus = eventBus;
@@ -51,8 +65,8 @@ namespace VertigoWheel.Views
         public void Show()
         {
             gameObject.SetActive(true);
-
             transform.SetAsLastSibling();
+
             KillShowTween();
 
             _popupRoot.localScale = Vector3.zero;
@@ -68,10 +82,18 @@ namespace VertigoWheel.Views
             gameObject.SetActive(false);
         }
 
+        #endregion
+
+        #region Handlers
+
         private void HandleGiveUpButtonClicked()
         {
             _eventBus.Publish(new GiveUpRequestedEvent());
         }
+
+        #endregion
+
+        #region Helpers
 
         private void KillShowTween()
         {
@@ -81,5 +103,7 @@ namespace VertigoWheel.Views
                 _showTween = null;
             }
         }
+
+        #endregion
     }
 }

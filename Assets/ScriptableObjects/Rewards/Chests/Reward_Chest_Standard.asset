@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Chest_Standard
   m_EditorClassIdentifier: 
-  displayName: Standard
-  rewardType: 6
-  icon: {fileID: 21300000, guid: ad6cc346113dd44689dc0ba66894a1fe, type: 3}
+  _id: d1ac57a26517d475d864af1b87357d01
+  _displayName: Standard
+  _icon: {fileID: 21300000, guid: ad6cc346113dd44689dc0ba66894a1fe, type: 3}
+  _iconReference:
+    m_AssetGUID: ad6cc346113dd44689dc0ba66894a1fe
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 0

@@ -5,7 +5,13 @@ namespace VertigoWheel.Views
 {
     public class WalletPanelView : MonoBehaviour
     {
+        #region Serialized Fields
+
         [SerializeField] private RewardListView _rewardList;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -17,9 +23,15 @@ namespace VertigoWheel.Views
         }
 #endif
 
+        #endregion
+
+        #region Public API
+
         public void ShowBalances(IReadOnlyList<RewardListEntry> entries)
         {
             _rewardList.Show(entries);
         }
+
+        #endregion
     }
 }

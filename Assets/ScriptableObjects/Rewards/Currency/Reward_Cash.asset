@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Cash
   m_EditorClassIdentifier: 
-  displayName: Cash
-  rewardType: 1
-  icon: {fileID: 21300000, guid: 712e8b558c71246178ff72ffdb902ca9, type: 3}
+  _id: 2022570dd72924ef09714c980a044d2a
+  _displayName: Cash
+  _icon: {fileID: 21300000, guid: 712e8b558c71246178ff72ffdb902ca9, type: 3}
+  _iconReference:
+    m_AssetGUID: 712e8b558c71246178ff72ffdb902ca9
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _isScaledByZone: 1
