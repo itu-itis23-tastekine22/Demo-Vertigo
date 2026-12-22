@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEditor;
 using VertigoWheel.Core;
 using VertigoWheel.Data;
+using System.Collections.Generic;
 
 namespace VertigoWheel.Tests
 {
@@ -84,6 +85,44 @@ namespace VertigoWheel.Tests
         }
 
         #endregion
+
+                #region Wheel Data
+
+        [Test]
+        public void ShippedWheels_AreValid()
+        {
+            string[] wheelGuids = AssetDatabase.FindAssets("t:WheelConfig");
+
+            for (int guidIndex = 0; guidIndex < wheelGuids.Length; guidIndex++)
+            {
+                WheelConfig wheel = LoadAsset<WheelConfig>(AssetDatabase.GUIDToAssetPath(wheelGuids[guidIndex]));
+
+                Assert.IsTrue(wheel.TryValidate(out string error), error);
+            }
+        }
+
+        [Test]
+        public void ShippedWheels_HaveNoDuplicateRewards()
+        {
+            string[] wheelGuids = AssetDatabase.FindAssets("t:WheelConfig");
+
+            for (int guidIndex = 0; guidIndex < wheelGuids.Length; guidIndex++)
+            {
+                string assetPath = AssetDatabase.GUIDToAssetPath(wheelGuids[guidIndex]);
+                WheelConfig wheel = LoadAsset<WheelConfig>(assetPath);
+                HashSet<RewardData> seenRewards = new HashSet<RewardData>();
+
+                for (int sliceIndex = 0; sliceIndex < wheel.Slices.Count; sliceIndex++)
+                {
+                    RewardData reward = wheel.Slices[sliceIndex].Data;
+
+                    Assert.IsTrue(seenRewards.Add(reward), $"{assetPath} has {reward.name} on more than one slice.");
+                }
+            }
+        }
+
+        #endregion
+        
 
         #region Helpers
 

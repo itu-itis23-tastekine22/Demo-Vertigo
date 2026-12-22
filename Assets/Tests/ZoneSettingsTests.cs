@@ -5,6 +5,8 @@ namespace VertigoWheel.Tests
 {
     public class ZoneSettingsTests
     {
+        #region Setup
+
         private TestAssetFactory _factory;
         private ZoneTypeData _normalZone;
         private ZoneTypeData _safeZone;
@@ -31,6 +33,10 @@ namespace VertigoWheel.Tests
             _factory.DestroyAll();
         }
 
+        #endregion
+
+        #region Zone Types
+
         [TestCase(1)]
         [TestCase(4)]
         [TestCase(29)]
@@ -54,6 +60,10 @@ namespace VertigoWheel.Tests
             Assert.AreSame(_superZone, _zoneSettings.GetZoneType(zone));
         }
 
+        #endregion
+
+        #region Reward Scaling
+
         [Test]
         public void GetScaledAmount_FirstZone_ReturnsBaseAmount()
         {
@@ -65,5 +75,7 @@ namespace VertigoWheel.Tests
         {
             Assert.AreEqual(20, _zoneSettings.GetScaledAmount(10, 11));
         }
+
+        #endregion
     }
 }

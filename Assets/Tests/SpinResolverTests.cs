@@ -6,6 +6,8 @@ namespace VertigoWheel.Tests
 {
     public class SpinResolverTests
     {
+        #region Tests
+
         [Test]
         public void ResolveSliceIndex_ReturnsValueFromInjectedRandomProvider()
         {
@@ -21,5 +23,7 @@ namespace VertigoWheel.Tests
 
             Assert.Throws<ArgumentOutOfRangeException>(() => resolver.ResolveSliceIndex(0));
         }
+
+        #endregion
     }
 }
