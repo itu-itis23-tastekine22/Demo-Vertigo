@@ -4,7 +4,8 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using VertigoWheel.Core;
 using VertigoWheel.Events;
-
+using TMPro;
+using VertigoWheel.Data;
 namespace VertigoWheel.Views
 {
     public class WheelView : MonoBehaviour
@@ -18,11 +19,12 @@ namespace VertigoWheel.Views
         #region Serialized Fields
 
         [Header("Visual Elements")]
+        
         [SerializeField, FormerlySerializedAs("wheelBaseImage")] private Image _baseImage;
         [SerializeField, FormerlySerializedAs("wheelIndicatorImage")] private Image _indicatorImage;
         [SerializeField, FormerlySerializedAs("wheelRotator")] private RectTransform _rotator;
-        [SerializeField, FormerlySerializedAs("spinButton")] private Button _spinButton;
-
+        [SerializeField, FormerlySerializedAs("spinButton")] private Button _spinButton;        [SerializeField] private TMP_Text _titleText;
+        [SerializeField] private TMP_Text _subtitleText;
         [Header("Slices")]
         [SerializeField, FormerlySerializedAs("slices")] private WheelSliceView[] _sliceViews;
 
@@ -80,6 +82,11 @@ namespace VertigoWheel.Views
 
         public void ShowWheel(RuntimeWheel wheel)
         {
+            ZoneTypeData zoneType = wheel.ZoneType;
+            _titleText.text = zoneType.WheelTitle;
+            _titleText.color = zoneType.TitleColor;
+            _subtitleText.text = zoneType.WheelSubtitle;
+            _subtitleText.color = zoneType.TitleColor;
             _baseImage.sprite = wheel.Config.BaseSprite;
             _indicatorImage.sprite = wheel.Config.IndicatorSprite;
 

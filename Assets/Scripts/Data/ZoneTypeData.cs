@@ -23,6 +23,11 @@ namespace VertigoWheel.Data
         [Header("Visual")]
         [SerializeField] private AssetReferenceSprite _zoneBarSpriteReference;
 
+        [Header("Wheel Header")]
+        [SerializeField] private string _wheelTitle = "SPIN";
+        [SerializeField] private string _wheelSubtitle;
+        [SerializeField] private Color _titleColor = Color.white;
+
         [Header("Wheels")]
         [Tooltip("The tier with the highest start zone that is not above the current zone is used.")]
         [SerializeField] private List<WheelTier> _wheelTiers = new List<WheelTier>();
@@ -55,6 +60,20 @@ namespace VertigoWheel.Data
         {
             get { return SpriteReferenceUtility.GetLoadedSprite(_zoneBarSpriteReference); }
         }
+        public string WheelTitle
+        {
+            get { return _wheelTitle; }
+        }
+
+        public string WheelSubtitle
+        {
+            get { return _wheelSubtitle; }
+        }
+
+        public Color TitleColor
+        {
+            get { return _titleColor; }
+        }     
 
         #endregion
 

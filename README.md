@@ -19,12 +19,14 @@ The Android APK is attached to the latest entry under [Releases](../../releases)
 
 ## Running the Tests
 **Window → General → Test Runner → EditMode → Run All.**
-The EditMode tests cover zone type resolution, wheel building (single bomb, tiers, scaling), the run flow (reward, bomb, spinning, leaving) and the wallet.
+
+- **Logic tests** build their own data in code and cover zone type resolution, wheel building (single bomb, tiers, scaling), slice outcomes, the run flow (reward, bomb, spinning, leaving) and the wallet (deposit, spend, persistence).
+- **Shipped data tests** load the real assets in `Assets/ScriptableObjects` and check that zone 30 resolves to the super zone, that stackable rewards grow between tiers, that every wheel is valid and that no wheel repeats a reward.
 
 ## Gameplay Rules
 - Each regular zone has exactly one bomb, placed on a random slice when the zone starts.
 - Safe zones (every 5th) and super zones (every 30th) have no bomb.
-- Leaving is allowed only when the wheel is not spinning and the current zone allows it (safe and super zones).
+- Leaving is allowed only when the wheel is not spinning and the current zone type allows it (safe and super zones).
 - Landing on a bomb ends the run immediately: collected rewards are lost and neither spinning nor leaving is possible.
 - Leaving moves the run rewards into the bank, which persists between sessions.
 - Later zones use wheels with more valuable rewards. Stackable rewards (currency, points, consumables) also grow with the zone; single items (weapons, cosmetics, chests) do not.
@@ -34,10 +36,11 @@ The code is split into assemblies. Each layer can only reference the layers list
 
 | Assembly | References | Responsibility |
 |---|---|---|
-| `VertigoWheel.Data` | – | ScriptableObject configuration: `RewardData`, `WheelConfig`, `ZoneTypeData`, `ZoneSettings`, `RewardCatalog` |
+| `VertigoWheel.Data` | Addressables | ScriptableObject configuration: `RewardData`, `WheelConfig`, `ZoneTypeData`, `ZoneSettings`, `RewardCatalog` |
 | `VertigoWheel.Core` | Data | Game rules as plain C# classes and the event bus |
-| `VertigoWheel.Infrastructure` | Core | Unity-specific implementations: `UnityRandomProvider`, `PlayerPrefsWalletStorage` |
+| `VertigoWheel.Infrastructure` | Core, Data, Addressables | Unity-specific implementations: random numbers, PlayerPrefs storage, Addressables sprite loading |
 | `VertigoWheel.Views` | Core, Data | UI only, no game rules |
+| `VertigoWheel.Presenters` | Core, Data, Views | Maps run inventory and wallet balances to view data |
 | `VertigoWheel.Controllers` | all | `GameController`, the composition root that creates and connects everything |
 | `VertigoWheel.Tests` | Core, Data | EditMode tests |
 
@@ -45,21 +48,23 @@ The code is split into assemblies. Each layer can only reference the layers list
 
 Key classes:
 - **`GameSession`** owns the run and its state machine (`Idle`, `Spinning`, `Dead`, `Left`). Every spin and leave decision is made here; the views hold no game state.
+- **`ISliceOutcome`** is a slice kind (`RewardOutcome`, `BombOutcome`). Each kind decides what happens when the wheel lands on it through `Apply`, so new kinds need no changes in `GameSession` or `WheelView`.
 - **`WheelBuilder`** builds the wheel for a zone: picks the wheel tier, validates the wheel at runtime, scales amounts and places the bomb.
 - **`SpinResolver`** picks the landing slice. Randomness is injected through `IRandomProvider`, so tests can use fixed values.
-- **`IWallet` / `Wallet`** keeps balances keyed by item id, so new currencies need no code changes. Persistence is behind `IWalletStorage`.
+- **`IWallet` / `Wallet`** keeps balances keyed by item id, supports deposits and spending, and persists through `IWalletStorage`.
 - **`EventBus`** is a type-safe `Subscribe<T>` / `Publish<T>` bus used for all communication between classes.
+
+## Assets
+- All UI sprites are packed into a **Sprite Atlas** (`Assets/Art/ui_atlas_main`).
+- Sprites used by the data (reward icons, wheel art, zone bar art, bomb icon) are **Addressables**. They are loaded asynchronously when the game starts and released when it ends; the run starts only after loading completes.
+- Zone bar items and reward rows are **pooled**; the zone bar keeps a fixed window of items regardless of how far the run goes.
 
 ## Configuration
 Everything is editable from the editor under `Assets/ScriptableObjects`:
-- **Rewards:** icon, type, and whether the amount scales with the zone.
-- **Wheels:** eight reward slices. Bombs are not part of the wheel data; they are added at runtime.
-- **Zones:** each zone type defines its interval, priority, bomb and leave rules, zone bar sprite and wheel tiers. Adding a new zone type means creating a new asset and adding it to `ZoneSettings`; no code changes are needed.
+- **Rewards:** icon, display name, and whether the amount scales with the zone. Each reward has a stable id taken from its asset GUID, so renaming or moving the asset keeps saved balances.
+- **Wheels:** eight reward slices. Bombs are not part of the wheel data; they are added at runtime. The editor warns if a reward appears on more than one slice.
+- **Zones:** each zone type defines its interval, priority, bomb and leave rules, zone bar sprite and wheel tiers. Adding a new zone type means creating a new asset and adding it to `ZoneSettings`; the editor warns if priorities would hide a zone type.
 - **RewardCatalog:** use **Collect All Rewards In Project** from its context menu after adding new rewards.
-
-## Design Notes
-- **Reward ids** are the asset names. Renaming a reward asset therefore detaches existing bank balances from it; a production version would use a stable GUID.
-- **No `Resolved` state:** a reward advances the zone and returns to `Idle` immediately, so an extra intermediate state was not needed.
 
 ## Screenshots
 ![20:9](Screenshots/screenshot_20x9.png)
