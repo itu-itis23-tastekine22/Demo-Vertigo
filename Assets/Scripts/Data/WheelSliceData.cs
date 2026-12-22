@@ -7,8 +7,14 @@ namespace VertigoWheel.Data
     [Serializable]
     public class WheelSliceData
     {
+        #region Serialized Fields
+
         [SerializeField, FormerlySerializedAs("data")] private RewardData _data;
         [SerializeField, FormerlySerializedAs("amount"), Min(0)] private int _amount;
+
+        #endregion
+
+        #region Properties
 
         public RewardData Data
         {
@@ -22,9 +28,9 @@ namespace VertigoWheel.Data
 
         public bool IsEmpty
         {
-            get { return _data == null; }
+            get { return !_data; }
         }
 
-
+        #endregion
     }
 }

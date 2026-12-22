@@ -29,7 +29,7 @@ namespace VertigoWheel.Tests
             SerializedObject serialized = new SerializedObject(wheel);
             SerializedProperty slices = serialized.FindProperty("_slices");
 
-            slices.arraySize = WheelConfig.RequiredSliceCount;
+            slices.arraySize = WheelConfig.REQUIRED_SLICE_COUNT;
 
             for (int i = 0; i < slices.arraySize; i++)
             {

@@ -6,6 +6,8 @@ namespace VertigoWheel.Data
     [CreateAssetMenu(fileName = "Zone_New", menuName = "Wheel Game/Zone Type")]
     public class ZoneTypeData : ScriptableObject
     {
+        #region Serialized Fields
+
         [Header("Occurrence")]
         [Tooltip("Applies to every zone divisible by this value. Use 1 for the default zone type.")]
         [SerializeField, Min(1)] private int _interval = 1;
@@ -23,6 +25,10 @@ namespace VertigoWheel.Data
         [Header("Wheels")]
         [Tooltip("The tier with the highest start zone that is not above the current zone is used.")]
         [SerializeField] private List<WheelTier> _wheelTiers = new List<WheelTier>();
+
+        #endregion
+
+        #region Properties
 
         public int Interval
         {
@@ -49,6 +55,10 @@ namespace VertigoWheel.Data
             get { return _zoneBarSprite; }
         }
 
+        #endregion
+
+        #region Public API
+
         public bool Matches(int zone)
         {
             return zone > 0 && zone % _interval == 0;
@@ -58,9 +68,9 @@ namespace VertigoWheel.Data
         {
             WheelTier selectedTier = null;
 
-            for (int i = 0; i < _wheelTiers.Count; i++)
+            for (int tierIndex = 0; tierIndex < _wheelTiers.Count; tierIndex++)
             {
-                WheelTier tier = _wheelTiers[i];
+                WheelTier tier = _wheelTiers[tierIndex];
 
                 if (tier == null || tier.StartZone > zone)
                 {
@@ -80,5 +90,7 @@ namespace VertigoWheel.Data
 
             return selectedTier.Wheel;
         }
+
+        #endregion
     }
 }

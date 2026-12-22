@@ -7,27 +7,35 @@ namespace VertigoWheel.Infrastructure
 {
     public sealed class PlayerPrefsWalletStorage : IWalletStorage
     {
-        private const string SaveKey = "VertigoWheel.Wallet";
+        #region Constants
+
+        private const string SAVE_KEY = "VertigoWheel.Wallet.v2";
+
+        #endregion
+
+        #region Public API
 
         public Dictionary<string, int> Load()
         {
             Dictionary<string, int> balances = new Dictionary<string, int>();
 
-            if (!PlayerPrefs.HasKey(SaveKey))
+            if (!PlayerPrefs.HasKey(SAVE_KEY))
             {
                 return balances;
             }
 
-            WalletSaveData saveData = JsonUtility.FromJson<WalletSaveData>(PlayerPrefs.GetString(SaveKey));
+            WalletSaveData saveData = JsonUtility.FromJson<WalletSaveData>(PlayerPrefs.GetString(SAVE_KEY));
 
-            if (saveData == null || saveData.Entries == null)
+            if (saveData == null)
             {
                 return balances;
             }
 
-            for (int i = 0; i < saveData.Entries.Count; i++)
+            IReadOnlyList<WalletSaveEntry> entries = saveData.Entries;
+
+            for (int entryIndex = 0; entryIndex < entries.Count; entryIndex++)
             {
-                WalletSaveEntry entry = saveData.Entries[i];
+                WalletSaveEntry entry = entries[entryIndex];
                 balances[entry.Id] = entry.Amount;
             }
 
@@ -40,30 +48,56 @@ namespace VertigoWheel.Infrastructure
 
             foreach (KeyValuePair<string, int> balance in balances)
             {
-                saveData.Entries.Add(new WalletSaveEntry(balance.Key, balance.Value));
+                saveData.Add(new WalletSaveEntry(balance.Key, balance.Value));
             }
 
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(saveData));
+            PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(saveData));
             PlayerPrefs.Save();
         }
 
+        #endregion
+
+        #region Save Format
+
         [Serializable]
-        private class WalletSaveData
+        private sealed class WalletSaveData
         {
-            public List<WalletSaveEntry> Entries = new List<WalletSaveEntry>();
+            [SerializeField] private List<WalletSaveEntry> _entries = new List<WalletSaveEntry>();
+
+            public IReadOnlyList<WalletSaveEntry> Entries
+            {
+                get { return _entries; }
+            }
+
+            public void Add(WalletSaveEntry entry)
+            {
+                _entries.Add(entry);
+            }
         }
 
         [Serializable]
-        private class WalletSaveEntry
+        private sealed class WalletSaveEntry
         {
-            public string Id;
-            public int Amount;
+            [SerializeField] private string _id;
+            [SerializeField] private int _amount;
 
             public WalletSaveEntry(string id, int amount)
             {
-                Id = id;
-                Amount = amount;
+                _id = id;
+                _amount = amount;
+            }
+
+            public string Id
+            {
+                get { return _id; }
+            }
+
+            public int Amount
+            {
+                get { return _amount; }
             }
         }
+
+        #endregion
     }
 }

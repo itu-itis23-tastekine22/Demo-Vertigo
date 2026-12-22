@@ -7,15 +7,25 @@ namespace VertigoWheel.Data
     [CreateAssetMenu(fileName = "Wheel_New", menuName = "Wheel Game/Wheel Config")]
     public class WheelConfig : ScriptableObject
     {
-        public const int RequiredSliceCount = 8;
+        #region Constants
+
+        public const int REQUIRED_SLICE_COUNT = 8;
+
+        #endregion
+
+        #region Serialized Fields
 
         [Header("Visual")]
         [SerializeField, FormerlySerializedAs("wheelBaseSprite")] private Sprite _baseSprite;
         [SerializeField, FormerlySerializedAs("wheelIndicatorSprite")] private Sprite _indicatorSprite;
 
         [Header("Slices")]
-        [Tooltip("Reward slices only. The bomb is placed at runtime by the game session.")]
+        [Tooltip("Reward slices only. The bomb is placed at runtime by the wheel builder.")]
         [SerializeField, FormerlySerializedAs("slices")] private List<WheelSliceData> _slices = new List<WheelSliceData>();
+
+        #endregion
+
+        #region Properties
 
         public Sprite BaseSprite
         {
@@ -32,19 +42,23 @@ namespace VertigoWheel.Data
             get { return _slices; }
         }
 
+        #endregion
+
+        #region Public API
+
         public bool TryValidate(out string error)
         {
-            if (_slices.Count != RequiredSliceCount)
+            if (_slices.Count != REQUIRED_SLICE_COUNT)
             {
-                error = $"{name} must have exactly {RequiredSliceCount} slices but has {_slices.Count}.";
+                error = $"{name} must have exactly {REQUIRED_SLICE_COUNT} slices but has {_slices.Count}.";
                 return false;
             }
 
-            for (int i = 0; i < _slices.Count; i++)
+            for (int sliceIndex = 0; sliceIndex < _slices.Count; sliceIndex++)
             {
-                if (_slices[i] == null || _slices[i].IsEmpty)
+                if (_slices[sliceIndex] == null || _slices[sliceIndex].IsEmpty)
                 {
-                    error = $"{name} slice {i} has no reward.";
+                    error = $"{name} slice {sliceIndex} has no reward.";
                     return false;
                 }
             }
@@ -53,19 +67,56 @@ namespace VertigoWheel.Data
             return true;
         }
 
+        #endregion
+
+        #region Editor
+
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            while (_slices.Count < RequiredSliceCount)
+            ResizeSlices();
+            WarnAboutDuplicateRewards();
+        }
+
+        private void ResizeSlices()
+        {
+            while (_slices.Count < REQUIRED_SLICE_COUNT)
             {
                 _slices.Add(new WheelSliceData());
             }
 
-            while (_slices.Count > RequiredSliceCount)
+            while (_slices.Count > REQUIRED_SLICE_COUNT)
             {
                 _slices.RemoveAt(_slices.Count - 1);
             }
         }
+
+        private void WarnAboutDuplicateRewards()
+        {
+            if (!UnityEditor.EditorUtility.IsPersistent(this))
+            {
+                return;
+            }
+
+            HashSet<RewardData> seenRewards = new HashSet<RewardData>();
+
+            for (int sliceIndex = 0; sliceIndex < _slices.Count; sliceIndex++)
+            {
+                WheelSliceData slice = _slices[sliceIndex];
+
+                if (slice == null || slice.IsEmpty)
+                {
+                    continue;
+                }
+
+                if (!seenRewards.Add(slice.Data))
+                {
+                    Debug.LogWarning($"{name}: {slice.Data.name} appears on more than one slice.", this);
+                }
+            }
+        }
 #endif
+
+        #endregion
     }
 }
