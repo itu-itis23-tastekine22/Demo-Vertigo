@@ -15,7 +15,9 @@ namespace VertigoWheel.Tests
             SerializedObject serialized = new SerializedObject(reward);
 
             serialized.FindProperty("_displayName").stringValue = id;
+            serialized.FindProperty("_id").stringValue = id;
             serialized.FindProperty("_isScaledByZone").boolValue = isScaledByZone;
+
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             return reward;
