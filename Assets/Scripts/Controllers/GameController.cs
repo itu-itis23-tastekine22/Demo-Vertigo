@@ -1,16 +1,18 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using VertigoWheel.Core;
 using VertigoWheel.Data;
 using VertigoWheel.Events;
 using VertigoWheel.Infrastructure;
+using VertigoWheel.Presenters;
 using VertigoWheel.Views;
 
 namespace VertigoWheel.Controllers
 {
     public class GameController : MonoBehaviour
     {
+        #region Serialized Fields
+
         [Header("Configuration")]
         [SerializeField, FormerlySerializedAs("zoneSettings")] private ZoneSettings _zoneSettings;
         [SerializeField] private RewardCatalog _rewardCatalog;
@@ -22,10 +24,18 @@ namespace VertigoWheel.Controllers
         [SerializeField, FormerlySerializedAs("bombPopupView")] private BombPopupView _bombPopupView;
         [SerializeField] private WalletPanelView _walletPanelView;
 
-        private readonly List<RewardListEntry> _entryBuffer = new List<RewardListEntry>();
+        #endregion
+
+        #region Fields
+
         private IEventBus _eventBus;
-        private IWallet _wallet;
         private GameSession _session;
+        private RunRewardsPresenter _runRewardsPresenter;
+        private WalletPresenter _walletPresenter;
+
+        #endregion
+
+        #region Unity Lifecycle
 
         private void Awake()
         {
@@ -36,9 +46,11 @@ namespace VertigoWheel.Controllers
             WheelBuilder wheelBuilder = new WheelBuilder(_zoneSettings, randomProvider);
             SpinResolver spinResolver = new SpinResolver(randomProvider);
             IWalletStorage walletStorage = new PlayerPrefsWalletStorage();
+            IWallet wallet = new Wallet(walletStorage, _eventBus);
 
-            _wallet = new Wallet(walletStorage, _eventBus);
-            _session = new GameSession(wheelBuilder, spinResolver, inventory, _wallet, _eventBus);
+            _session = new GameSession(wheelBuilder, spinResolver, inventory, wallet, _eventBus);
+            _runRewardsPresenter = new RunRewardsPresenter(inventory, _rewardsPanelView, _eventBus);
+            _walletPresenter = new WalletPresenter(wallet, _rewardCatalog, _walletPanelView, _eventBus);
 
             _wheelView.Initialize(_eventBus);
             _rewardsPanelView.Initialize(_eventBus);
@@ -58,8 +70,9 @@ namespace VertigoWheel.Controllers
             _eventBus.Subscribe<GiveUpRequestedEvent>(HandleGiveUpRequested);
             _eventBus.Subscribe<ZoneChangedEvent>(HandleZoneChanged);
             _eventBus.Subscribe<RunStateChangedEvent>(HandleRunStateChanged);
-            _eventBus.Subscribe<RunInventoryChangedEvent>(HandleInventoryChanged);
-            _eventBus.Subscribe<WalletChangedEvent>(HandleWalletChanged);
+
+            _runRewardsPresenter.Enable();
+            _walletPresenter.Enable();
         }
 
         private void OnDisable()
@@ -68,23 +81,29 @@ namespace VertigoWheel.Controllers
             {
                 return;
             }
+
             _eventBus.Unsubscribe<SpinRequestedEvent>(HandleSpinRequested);
             _eventBus.Unsubscribe<SpinAnimationCompletedEvent>(HandleSpinAnimationCompleted);
             _eventBus.Unsubscribe<LeaveRequestedEvent>(HandleLeaveRequested);
             _eventBus.Unsubscribe<GiveUpRequestedEvent>(HandleGiveUpRequested);
             _eventBus.Unsubscribe<ZoneChangedEvent>(HandleZoneChanged);
             _eventBus.Unsubscribe<RunStateChangedEvent>(HandleRunStateChanged);
-            _eventBus.Unsubscribe<RunInventoryChangedEvent>(HandleInventoryChanged);
-            _eventBus.Unsubscribe<WalletChangedEvent>(HandleWalletChanged);
+
+            _runRewardsPresenter.Disable();
+            _walletPresenter.Disable();
         }
 
         private void Start()
         {
             _bombPopupView.Hide();
             _zoneBarView.Initialize(_zoneSettings);
-            RefreshWalletPanel();
+            _walletPresenter.Refresh();
             _session.StartNewRun();
         }
+
+        #endregion
+
+        #region Handlers
 
         private void HandleSpinRequested(SpinRequestedEvent spinRequested)
         {
@@ -130,36 +149,6 @@ namespace VertigoWheel.Controllers
             }
         }
 
-        private void HandleInventoryChanged(RunInventoryChangedEvent inventoryChanged)
-        {
-            _entryBuffer.Clear();
-
-            foreach (KeyValuePair<RewardData, int> item in _session.Inventory.Items)
-            {
-                _entryBuffer.Add(new RewardListEntry(item.Key.Icon, item.Value));
-            }
-
-            _rewardsPanelView.ShowRewards(_entryBuffer);
-        }
-
-        private void HandleWalletChanged(WalletChangedEvent walletChanged)
-        {
-            RefreshWalletPanel();
-        }
-
-        private void RefreshWalletPanel()
-        {
-            _entryBuffer.Clear();
-
-            foreach (KeyValuePair<string, int> balance in _wallet.Balances)
-            {
-                if (_rewardCatalog.TryGetReward(balance.Key, out RewardData reward))
-                {
-                    _entryBuffer.Add(new RewardListEntry(reward.Icon, balance.Value));
-                }
-            }
-
-            _walletPanelView.ShowBalances(_entryBuffer);
-        }
+        #endregion
     }
 }

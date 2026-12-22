@@ -3,7 +3,14 @@ guid: 6a9d8c98f2db842babf6dcd22935b8bc
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - _zoneSettings: {instanceID: 0}
+  - _rewardCatalog: {instanceID: 0}
+  - _wheelView: {instanceID: 0}
+  - _rewardsPanelView: {instanceID: 0}
+  - _zoneBarView: {instanceID: 0}
+  - _bombPopupView: {instanceID: 0}
+  - _walletPanelView: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
