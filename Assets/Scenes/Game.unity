@@ -427,7 +427,7 @@ GameObject:
   - component: {fileID: 236891985}
   - component: {fileID: 236891984}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: ui_text_leave_label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2459,9 +2459,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae28e531dbb6b4ec8a6075a8bdec2ff9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  giveUpButton: {fileID: 71570718}
-  popupRoot: {fileID: 1461277755}
-  showDuration: 0.3
+  _giveUpButton: {fileID: 71570718}
+  _popupRoot: {fileID: 1461277755}
+  _showDuration: 0.3
 --- !u!1 &1624866552
 GameObject:
   m_ObjectHideFlags: 0
@@ -2526,7 +2526,7 @@ GameObject:
   - component: {fileID: 1664887370}
   - component: {fileID: 1664887369}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: ui_text_bomb_give_up_label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
