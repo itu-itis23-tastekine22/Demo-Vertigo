@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Grenade_M67
   m_EditorClassIdentifier: 
-  displayName: Grenade M67
-  rewardType: 5
-  icon: {fileID: 21300000, guid: 5206fe2ab3a314003935c92563eb9cfc, type: 3}
+  _displayName: Grenade M67
+  _rewardType: 5
+  _icon: {fileID: 21300000, guid: 5206fe2ab3a314003935c92563eb9cfc, type: 3}
+  _isScaledByZone: 1

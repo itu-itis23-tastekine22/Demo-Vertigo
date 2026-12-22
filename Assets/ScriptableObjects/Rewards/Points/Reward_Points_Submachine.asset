@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Submachine
   m_EditorClassIdentifier: 
-  displayName: Submachine_Points
-  rewardType: 3
-  icon: {fileID: 21300000, guid: 6a243be3a34dc48e99f0e6d4b12e117d, type: 3}
+  _displayName: Submachine_Points
+  _rewardType: 3
+  _icon: {fileID: 21300000, guid: 6a243be3a34dc48e99f0e6d4b12e117d, type: 3}
+  _isScaledByZone: 1

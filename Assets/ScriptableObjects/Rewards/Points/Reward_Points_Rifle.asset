@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Rifle
   m_EditorClassIdentifier: 
-  displayName: Rifle_Points
-  rewardType: 3
-  icon: {fileID: 21300000, guid: 0f7cb6b1e020f4bf18d9b42d178615cc, type: 3}
+  _displayName: Rifle_Points
+  _rewardType: 3
+  _icon: {fileID: 21300000, guid: 0f7cb6b1e020f4bf18d9b42d178615cc, type: 3}
+  _isScaledByZone: 1

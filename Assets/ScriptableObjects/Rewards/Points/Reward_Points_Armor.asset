@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Armor
   m_EditorClassIdentifier: 
-  displayName: Armor_Points
-  rewardType: 4
-  icon: {fileID: 21300000, guid: e767fa45b8cc54deb84b3c464202067f, type: 3}
+  _displayName: Armor_Points
+  _rewardType: 4
+  _icon: {fileID: 21300000, guid: e767fa45b8cc54deb84b3c464202067f, type: 3}
+  _isScaledByZone: 1
