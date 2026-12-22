@@ -6,13 +6,19 @@ namespace VertigoWheel.Data
     [CreateAssetMenu(fileName = "RewardCatalog", menuName = "Wheel Game/Reward Catalog")]
     public class RewardCatalog : ScriptableObject
     {
+        #region Serialized Fields
+
         [SerializeField] private List<RewardData> _rewards = new List<RewardData>();
+
+        #endregion
+
+        #region Public API
 
         public bool TryGetReward(string rewardId, out RewardData reward)
         {
-            for (int i = 0; i < _rewards.Count; i++)
+            for (int rewardIndex = 0; rewardIndex < _rewards.Count; rewardIndex++)
             {
-                RewardData candidate = _rewards[i];
+                RewardData candidate = _rewards[rewardIndex];
 
                 if (candidate && candidate.Id == rewardId)
                 {
@@ -25,27 +31,59 @@ namespace VertigoWheel.Data
             return false;
         }
 
+        #endregion
+
+        #region Editor
+
 #if UNITY_EDITOR
         [ContextMenu("Collect All Rewards In Project")]
         private void CollectAllRewards()
         {
             _rewards.Clear();
 
-            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:RewardData");
+            string[] rewardGuids = UnityEditor.AssetDatabase.FindAssets("t:RewardData");
 
-            for (int i = 0; i < guids.Length; i++)
+            for (int guidIndex = 0; guidIndex < rewardGuids.Length; guidIndex++)
             {
-                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
-                RewardData reward = UnityEditor.AssetDatabase.LoadAssetAtPath<RewardData>(path);
+                string assetPath = UnityEditor.AssetDatabase.GUIDToAssetPath(rewardGuids[guidIndex]);
+                RewardData reward = UnityEditor.AssetDatabase.LoadAssetAtPath<RewardData>(assetPath);
 
                 if (reward)
                 {
+                    reward.AssignIdFromAsset();
                     _rewards.Add(reward);
                 }
             }
 
             UnityEditor.EditorUtility.SetDirty(this);
+            UnityEditor.AssetDatabase.SaveAssets();
+        }
+
+        private void OnValidate()
+        {
+            HashSet<string> seenIds = new HashSet<string>();
+
+            for (int rewardIndex = 0; rewardIndex < _rewards.Count; rewardIndex++)
+            {
+                RewardData reward = _rewards[rewardIndex];
+
+                if (!reward)
+                {
+                    continue;
+                }
+
+                if (string.IsNullOrEmpty(reward.Id))
+                {
+                    Debug.LogWarning($"{name}: {reward.name} has no id. Run Collect All Rewards In Project.", this);
+                }
+                else if (!seenIds.Add(reward.Id))
+                {
+                    Debug.LogWarning($"{name}: {reward.name} shares its id with another reward.", this);
+                }
+            }
         }
 #endif
+
+        #endregion
     }
 }

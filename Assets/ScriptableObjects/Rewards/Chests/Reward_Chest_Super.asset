@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Chest_Super
   m_EditorClassIdentifier: 
-  displayName: Super
-  rewardType: 6
-  icon: {fileID: 21300000, guid: 28726bee2d15b4e01af5c53007c40d96, type: 3}
+  _id: 19fc6566828d94d948fc2aaad4ca0879
+  _displayName: Super
+  _icon: {fileID: 21300000, guid: 28726bee2d15b4e01af5c53007c40d96, type: 3}
+  _isScaledByZone: 0

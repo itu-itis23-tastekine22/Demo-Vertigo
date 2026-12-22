@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Weapon_Bayonet_Summer
   m_EditorClassIdentifier: 
-  displayName: Bayonet Summer
-  rewardType: 7
-  icon: {fileID: 21300000, guid: 1fd5545564e6048e086fed3445cef043, type: 3}
+  _id: 0813407ca8d204e2a89d0a26bf6c22db
+  _displayName: Bayonet Summer
+  _icon: {fileID: 21300000, guid: 1fd5545564e6048e086fed3445cef043, type: 3}
+  _isScaledByZone: 0

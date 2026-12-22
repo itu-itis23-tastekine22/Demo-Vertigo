@@ -8,6 +8,10 @@ namespace VertigoWheel.Data
     {
         #region Serialized Fields
 
+        [Header("Identity")]
+        [Tooltip("Stable save id taken from the asset GUID. Renaming or moving the asset does not change it.")]
+        [SerializeField] private string _id;
+
         [Header("Definition")]
         [SerializeField, FormerlySerializedAs("displayName")] private string _displayName;
 
@@ -24,7 +28,7 @@ namespace VertigoWheel.Data
 
         public string Id
         {
-            get { return name; }
+            get { return _id; }
         }
 
         public string DisplayName
@@ -41,6 +45,35 @@ namespace VertigoWheel.Data
         {
             get { return _isScaledByZone; }
         }
+
+        #endregion
+
+        #region Editor
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            AssignIdFromAsset();
+        }
+
+        public void AssignIdFromAsset()
+        {
+            string assetPath = UnityEditor.AssetDatabase.GetAssetPath(this);
+
+            if (string.IsNullOrEmpty(assetPath))
+            {
+                return;
+            }
+
+            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(assetPath);
+
+            if (_id != assetGuid)
+            {
+                _id = assetGuid;
+                UnityEditor.EditorUtility.SetDirty(this);
+            }
+        }
+#endif
 
         #endregion
     }

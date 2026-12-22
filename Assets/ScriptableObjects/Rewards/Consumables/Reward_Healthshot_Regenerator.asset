@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Healthshot_Regenerator
   m_EditorClassIdentifier: 
+  _id: 41f8a6bc06f6c48c6b6df9a37b82192c
   _displayName: Regenerator
-  _rewardType: 5
   _icon: {fileID: 21300000, guid: aba74f13164fb48a98800f9bb38c34a6, type: 3}
   _isScaledByZone: 1

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Knife
   m_EditorClassIdentifier: 
+  _id: a22f379646d2041c5851e49a4496badb
   _displayName: Knife_Points
-  _rewardType: 3
   _icon: {fileID: 21300000, guid: e4533dbbeb4f343f4b9b79bb9aff5b64, type: 3}
   _isScaledByZone: 1

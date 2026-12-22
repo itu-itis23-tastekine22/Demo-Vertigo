@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b80c5e43f0f948958df885ff4b5d5ee, type: 3}
   m_Name: Reward_Points_Shotgun
   m_EditorClassIdentifier: 
+  _id: e5d24c4fdc63243ea9c681735c42a168
   _displayName: Shotgun_Points
-  _rewardType: 3
   _icon: {fileID: 21300000, guid: 02b86350259114be7a3473e3922c108f, type: 3}
   _isScaledByZone: 1
