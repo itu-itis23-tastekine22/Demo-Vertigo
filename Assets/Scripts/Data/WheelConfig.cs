@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Serialization;
 
 namespace VertigoWheel.Data
 {
@@ -17,8 +17,6 @@ namespace VertigoWheel.Data
         #region Serialized Fields
 
         [Header("Visual")]
-        [SerializeField, FormerlySerializedAs("wheelBaseSprite")] private Sprite _baseSprite;
-        [SerializeField, FormerlySerializedAs("wheelIndicatorSprite")] private Sprite _indicatorSprite;
         [SerializeField] private AssetReferenceSprite _baseSpriteReference;
         [SerializeField] private AssetReferenceSprite _indicatorSpriteReference;
 
@@ -32,12 +30,12 @@ namespace VertigoWheel.Data
 
         public Sprite BaseSprite
         {
-            get { return _baseSprite; }
+            get { return SpriteReferenceUtility.GetLoadedSprite(_baseSpriteReference); }
         }
 
         public Sprite IndicatorSprite
         {
-            get { return _indicatorSprite; }
+            get { return SpriteReferenceUtility.GetLoadedSprite(_indicatorSpriteReference); }
         }
 
         public IReadOnlyList<WheelSliceData> Slices
@@ -68,6 +66,22 @@ namespace VertigoWheel.Data
 
             error = string.Empty;
             return true;
+        }
+
+        public void CollectSpriteReferences(ISet<AssetReferenceSprite> references)
+        {
+            SpriteReferenceUtility.AddIfAssigned(references, _baseSpriteReference);
+            SpriteReferenceUtility.AddIfAssigned(references, _indicatorSpriteReference);
+
+            for (int sliceIndex = 0; sliceIndex < _slices.Count; sliceIndex++)
+            {
+                WheelSliceData slice = _slices[sliceIndex];
+
+                if (slice != null && !slice.IsEmpty)
+                {
+                    slice.Data.CollectSpriteReferences(references);
+                }
+            }
         }
 
         #endregion

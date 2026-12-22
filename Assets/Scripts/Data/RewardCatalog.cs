@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace VertigoWheel.Data
 {
@@ -29,6 +30,19 @@ namespace VertigoWheel.Data
 
             reward = null;
             return false;
+        }
+
+                public void CollectSpriteReferences(ISet<AssetReferenceSprite> references)
+        {
+            for (int rewardIndex = 0; rewardIndex < _rewards.Count; rewardIndex++)
+            {
+                RewardData reward = _rewards[rewardIndex];
+
+                if (reward)
+                {
+                    reward.CollectSpriteReferences(references);
+                }
+            }
         }
 
         #endregion

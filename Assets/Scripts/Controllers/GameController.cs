@@ -6,6 +6,7 @@ using VertigoWheel.Events;
 using VertigoWheel.Infrastructure;
 using VertigoWheel.Presenters;
 using VertigoWheel.Views;
+using System.Collections;
 
 namespace VertigoWheel.Controllers
 {
@@ -32,6 +33,7 @@ namespace VertigoWheel.Controllers
         private GameSession _session;
         private RunRewardsPresenter _runRewardsPresenter;
         private WalletPresenter _walletPresenter;
+        private AddressableSpriteLoader _spriteLoader;
 
         #endregion
 
@@ -39,6 +41,7 @@ namespace VertigoWheel.Controllers
 
         private void Awake()
         {
+            _spriteLoader = new AddressableSpriteLoader();
             _eventBus = new EventBus();
 
             IRandomProvider randomProvider = new UnityRandomProvider();
@@ -93,12 +96,25 @@ namespace VertigoWheel.Controllers
             _walletPresenter.Disable();
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
             _bombPopupView.Hide();
+            _wheelView.SetSpinInteractable(false);
+            _rewardsPanelView.SetLeaveInteractable(false);
             _zoneBarView.Initialize(_zoneSettings);
+
+            yield return _spriteLoader.LoadAll(_zoneSettings, _rewardCatalog);
+
             _walletPresenter.Refresh();
             _session.StartNewRun();
+        }
+
+        private void OnDestroy()
+        {
+            if (_spriteLoader != null)
+            {
+                _spriteLoader.ReleaseAll();
+            }
         }
 
         #endregion

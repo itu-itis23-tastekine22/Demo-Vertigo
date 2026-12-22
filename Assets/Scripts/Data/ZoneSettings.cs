@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Serialization;
 
 namespace VertigoWheel.Data
 {
@@ -16,18 +16,18 @@ namespace VertigoWheel.Data
 
         [Header("Reward Scaling")]
         [Tooltip("Multiplier added per zone for rewards that scale with the zone.")]
-
-        [Header("Bomb")]
-        [SerializeField] private Sprite _bombIcon;
-        [SerializeField] private AssetReferenceSprite _bombIconReference;
         [SerializeField, FormerlySerializedAs("rewardIncreaseRate"), Min(0f)] private float _rewardIncreaseRate = 0.1f;
 
+        [Header("Bomb")]
+        [SerializeField] private AssetReferenceSprite _bombIconReference;
+
         #endregion
+
         #region Properties
 
         public Sprite BombIcon
         {
-            get { return _bombIcon; }
+            get { return SpriteReferenceUtility.GetLoadedSprite(_bombIconReference); }
         }
 
         #endregion
@@ -65,6 +65,21 @@ namespace VertigoWheel.Data
         {
             float multiplier = 1f + (zone - 1) * _rewardIncreaseRate;
             return Mathf.RoundToInt(baseAmount * multiplier);
+        }
+
+        public void CollectSpriteReferences(ISet<AssetReferenceSprite> references)
+        {
+            SpriteReferenceUtility.AddIfAssigned(references, _bombIconReference);
+
+            for (int zoneTypeIndex = 0; zoneTypeIndex < _zoneTypes.Count; zoneTypeIndex++)
+            {
+                ZoneTypeData zoneType = _zoneTypes[zoneTypeIndex];
+
+                if (zoneType)
+                {
+                    zoneType.CollectSpriteReferences(references);
+                }
+            }
         }
 
         #endregion

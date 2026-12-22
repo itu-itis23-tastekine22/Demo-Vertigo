@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Serialization;
+
 namespace VertigoWheel.Data
 {
     [CreateAssetMenu(fileName = "Reward_New", menuName = "Wheel Game/Reward Data")]
@@ -16,7 +18,7 @@ namespace VertigoWheel.Data
         [SerializeField, FormerlySerializedAs("displayName")] private string _displayName;
 
         [Header("Visual")]
-        [SerializeField, FormerlySerializedAs("icon")] private Sprite _icon;
+        [Tooltip("Loaded through Addressables when the game starts.")]
         [SerializeField] private AssetReferenceSprite _iconReference;
 
         [Header("Progression")]
@@ -39,12 +41,21 @@ namespace VertigoWheel.Data
 
         public Sprite Icon
         {
-            get { return _icon; }
+            get { return SpriteReferenceUtility.GetLoadedSprite(_iconReference); }
         }
 
         public bool IsScaledByZone
         {
             get { return _isScaledByZone; }
+        }
+
+        #endregion
+
+        #region Public API
+
+        public void CollectSpriteReferences(ISet<AssetReferenceSprite> references)
+        {
+            SpriteReferenceUtility.AddIfAssigned(references, _iconReference);
         }
 
         #endregion

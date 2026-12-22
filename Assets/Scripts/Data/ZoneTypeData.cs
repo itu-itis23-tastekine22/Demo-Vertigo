@@ -21,7 +21,6 @@ namespace VertigoWheel.Data
         [SerializeField] private bool _isLeaveAllowed;
 
         [Header("Visual")]
-        [SerializeField] private Sprite _zoneBarSprite;
         [SerializeField] private AssetReferenceSprite _zoneBarSpriteReference;
 
         [Header("Wheels")]
@@ -54,7 +53,7 @@ namespace VertigoWheel.Data
 
         public Sprite ZoneBarSprite
         {
-            get { return _zoneBarSprite; }
+            get { return SpriteReferenceUtility.GetLoadedSprite(_zoneBarSpriteReference); }
         }
 
         #endregion
@@ -91,6 +90,21 @@ namespace VertigoWheel.Data
             }
 
             return selectedTier.Wheel;
+        }
+
+        public void CollectSpriteReferences(ISet<AssetReferenceSprite> references)
+        {
+            SpriteReferenceUtility.AddIfAssigned(references, _zoneBarSpriteReference);
+
+            for (int tierIndex = 0; tierIndex < _wheelTiers.Count; tierIndex++)
+            {
+                WheelTier tier = _wheelTiers[tierIndex];
+
+                if (tier != null && tier.Wheel)
+                {
+                    tier.Wheel.CollectSpriteReferences(references);
+                }
+            }
         }
 
         #endregion
