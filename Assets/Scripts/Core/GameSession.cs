@@ -184,11 +184,11 @@ namespace VertigoWheel.Core
 
         private void BankRunRewards()
         {
-            List<KeyValuePair<string, int>> deposits = new List<KeyValuePair<string, int>>(_inventory.Items.Count);
+            List<WalletDeposit> deposits = new List<WalletDeposit>(_inventory.Items.Count);
 
             foreach (KeyValuePair<RewardData, int> item in _inventory.Items)
             {
-                deposits.Add(new KeyValuePair<string, int>(item.Key.Id, item.Value));
+                deposits.Add(new WalletDeposit(item.Key.Id, item.Value));
             }
 
             _wallet.DepositAll(deposits);
