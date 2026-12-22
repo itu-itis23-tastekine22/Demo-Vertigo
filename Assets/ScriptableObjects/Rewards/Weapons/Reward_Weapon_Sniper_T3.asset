@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: a7e7fd5e491404cf48e0c5922ab6922f
   _displayName: Sniper T3
   _icon: {fileID: 21300000, guid: bc6024e08d34747658210189380a198f, type: 3}
+  _iconReference:
+    m_AssetGUID: bc6024e08d34747658210189380a198f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

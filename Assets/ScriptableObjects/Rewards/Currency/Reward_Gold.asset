@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 233317a3e6d20412b9b34673b55ed371
   _displayName: Gold
   _icon: {fileID: 21300000, guid: 01dfe1ce6cf1a460a977f63c1f8b7d78, type: 3}
+  _iconReference:
+    m_AssetGUID: 01dfe1ce6cf1a460a977f63c1f8b7d78
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

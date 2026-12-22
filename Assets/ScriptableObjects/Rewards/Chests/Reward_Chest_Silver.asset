@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 24c43eadb36a6424bbc4f04e967114ea
   _displayName: Silver
   _icon: {fileID: 21300000, guid: 61e14a3fc6d38407d86777d60cb84cb6, type: 3}
+  _iconReference:
+    m_AssetGUID: 61e14a3fc6d38407d86777d60cb84cb6
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

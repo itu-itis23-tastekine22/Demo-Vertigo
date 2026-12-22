@@ -14,6 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _baseSprite: {fileID: 21300000, guid: 2be3d683f37ed46ce86317274fc3d019, type: 3}
   _indicatorSprite: {fileID: 21300000, guid: f309adef9456a46c69c5c709b903b71f, type: 3}
+  _baseSpriteReference:
+    m_AssetGUID: 2be3d683f37ed46ce86317274fc3d019
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  _indicatorSpriteReference:
+    m_AssetGUID: f309adef9456a46c69c5c709b903b71f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _slices:
   - _data: {fileID: 11400000, guid: 233317a3e6d20412b9b34673b55ed371, type: 2}
     _amount: 150

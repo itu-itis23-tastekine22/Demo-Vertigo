@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.Serialization;
-
+using UnityEngine.AddressableAssets;
 namespace VertigoWheel.Data
 {
     [CreateAssetMenu(fileName = "Reward_New", menuName = "Wheel Game/Reward Data")]
@@ -17,6 +17,7 @@ namespace VertigoWheel.Data
 
         [Header("Visual")]
         [SerializeField, FormerlySerializedAs("icon")] private Sprite _icon;
+        [SerializeField] private AssetReferenceSprite _iconReference;
 
         [Header("Progression")]
         [Tooltip("Stackable rewards grow with the zone multiplier. Single items such as weapons, cosmetics and chests must stay off.")]

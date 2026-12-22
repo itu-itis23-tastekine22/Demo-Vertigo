@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: af197187e9a6749728dfb7391bc882a2
   _displayName: Rifle_Points
   _icon: {fileID: 21300000, guid: 0f7cb6b1e020f4bf18d9b42d178615cc, type: 3}
+  _iconReference:
+    m_AssetGUID: 0f7cb6b1e020f4bf18d9b42d178615cc
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

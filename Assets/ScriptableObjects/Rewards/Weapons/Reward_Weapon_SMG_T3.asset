@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 21d5a175b243a470ab6e8227b5539139
   _displayName: SMGT3
   _icon: {fileID: 21300000, guid: 1833404e1a0274589ae4fcedd643bfa0, type: 3}
+  _iconReference:
+    m_AssetGUID: 1833404e1a0274589ae4fcedd643bfa0
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

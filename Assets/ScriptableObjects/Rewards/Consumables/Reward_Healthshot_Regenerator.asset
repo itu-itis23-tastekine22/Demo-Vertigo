@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 41f8a6bc06f6c48c6b6df9a37b82192c
   _displayName: Regenerator
   _icon: {fileID: 21300000, guid: aba74f13164fb48a98800f9bb38c34a6, type: 3}
+  _iconReference:
+    m_AssetGUID: aba74f13164fb48a98800f9bb38c34a6
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

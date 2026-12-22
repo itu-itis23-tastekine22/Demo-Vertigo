@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: a22f379646d2041c5851e49a4496badb
   _displayName: Knife_Points
   _icon: {fileID: 21300000, guid: e4533dbbeb4f343f4b9b79bb9aff5b64, type: 3}
+  _iconReference:
+    m_AssetGUID: e4533dbbeb4f343f4b9b79bb9aff5b64
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: ac1caa5f73c9d4b059e9237195b67926
   _displayName: Small
   _icon: {fileID: 21300000, guid: 672b1d006e5cb4c15ad3f69044868bb8, type: 3}
+  _iconReference:
+    m_AssetGUID: 672b1d006e5cb4c15ad3f69044868bb8
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

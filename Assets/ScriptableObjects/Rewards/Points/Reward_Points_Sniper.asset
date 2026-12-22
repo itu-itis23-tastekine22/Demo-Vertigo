@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: ff8a25bc98941483e9014d858edf56ee
   _displayName: Sniper_Points
   _icon: {fileID: 21300000, guid: 9a689c12911604884a511527624b0747, type: 3}
+  _iconReference:
+    m_AssetGUID: 9a689c12911604884a511527624b0747
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

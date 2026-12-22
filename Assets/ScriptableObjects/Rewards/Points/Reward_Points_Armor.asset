@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 70eeab2ee7ecd4d6a8358170c9bd65c8
   _displayName: Armor_Points
   _icon: {fileID: 21300000, guid: e767fa45b8cc54deb84b3c464202067f, type: 3}
+  _iconReference:
+    m_AssetGUID: e767fa45b8cc54deb84b3c464202067f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

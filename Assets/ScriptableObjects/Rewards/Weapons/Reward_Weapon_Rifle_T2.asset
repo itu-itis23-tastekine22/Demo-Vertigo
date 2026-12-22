@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 8ddef5af34a7544d98c20f70c85f5b87
   _displayName: Rifle T2
   _icon: {fileID: 21300000, guid: ff4d5920ea53d4a97a20435652b482ae, type: 3}
+  _iconReference:
+    m_AssetGUID: ff4d5920ea53d4a97a20435652b482ae
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

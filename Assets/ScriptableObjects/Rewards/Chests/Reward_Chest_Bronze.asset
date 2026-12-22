@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: b3d93d9d888ea4691999223fc589133a
   _displayName: Bronze
   _icon: {fileID: 21300000, guid: fe719fdb5261b4c7fbffe17d185e7fbc, type: 3}
+  _iconReference:
+    m_AssetGUID: fe719fdb5261b4c7fbffe17d185e7fbc
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

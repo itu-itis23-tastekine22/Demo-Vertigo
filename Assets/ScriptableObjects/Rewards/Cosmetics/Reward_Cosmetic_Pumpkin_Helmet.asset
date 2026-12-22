@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 62a528e2c5bb94e09b61032a7a0de23d
   _displayName: Pumpkin Helmet
   _icon: {fileID: 21300000, guid: cf6f69aa4c653485b9d3886da24dea3a, type: 3}
+  _iconReference:
+    m_AssetGUID: cf6f69aa4c653485b9d3886da24dea3a
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

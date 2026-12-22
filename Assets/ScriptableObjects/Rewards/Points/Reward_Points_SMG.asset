@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 1c27469e1960d47229d4b2f28183c86f
   _displayName: SMG_Points
   _icon: {fileID: 21300000, guid: 39929909c67984d70bc60dcd041f4062, type: 3}
+  _iconReference:
+    m_AssetGUID: 39929909c67984d70bc60dcd041f4062
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

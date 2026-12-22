@@ -17,6 +17,11 @@ MonoBehaviour:
   _hasBomb: 0
   _isLeaveAllowed: 1
   _zoneBarSprite: {fileID: 21300000, guid: 83e1eea7fabd443a2994627834725b18, type: 3}
+  _zoneBarSpriteReference:
+    m_AssetGUID: 83e1eea7fabd443a2994627834725b18
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _wheelTiers:
   - _startZone: 30
     _wheel: {fileID: 11400000, guid: 2370903c03fb8496b8b779eca9cac1a8, type: 2}

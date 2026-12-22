@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: 2856b24dbe5504c39bed80383b526b79
   _displayName: Pistol_Points
   _icon: {fileID: 21300000, guid: 23c4c9f7803e840c5801f04e932257b7, type: 3}
+  _iconReference:
+    m_AssetGUID: 23c4c9f7803e840c5801f04e932257b7
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 1

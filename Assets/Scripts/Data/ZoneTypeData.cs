@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace VertigoWheel.Data
 {
@@ -21,6 +22,7 @@ namespace VertigoWheel.Data
 
         [Header("Visual")]
         [SerializeField] private Sprite _zoneBarSprite;
+        [SerializeField] private AssetReferenceSprite _zoneBarSpriteReference;
 
         [Header("Wheels")]
         [Tooltip("The tier with the highest start zone that is not above the current zone is used.")]

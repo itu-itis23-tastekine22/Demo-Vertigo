@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: ef4596b90c27244a1bfdf2bd9454eb83
   _displayName: Aviator Glasses
   _icon: {fileID: 21300000, guid: 7d70000bae49e4a00846c8a6219b3222, type: 3}
+  _iconReference:
+    m_AssetGUID: 7d70000bae49e4a00846c8a6219b3222
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

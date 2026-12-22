@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.AddressableAssets;
 
 namespace VertigoWheel.Data
 {
@@ -18,6 +19,7 @@ namespace VertigoWheel.Data
 
         [Header("Bomb")]
         [SerializeField] private Sprite _bombIcon;
+        [SerializeField] private AssetReferenceSprite _bombIconReference;
         [SerializeField, FormerlySerializedAs("rewardIncreaseRate"), Min(0f)] private float _rewardIncreaseRate = 0.1f;
 
         #endregion

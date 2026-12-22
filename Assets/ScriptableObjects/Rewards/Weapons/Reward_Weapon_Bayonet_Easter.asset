@@ -15,4 +15,9 @@ MonoBehaviour:
   _id: afa0fef2a799f478289354b9d0c718ee
   _displayName: Bayonet Easter
   _icon: {fileID: 21300000, guid: 6c3f27c1eff1e4aa4bbdfa1826e92871, type: 3}
+  _iconReference:
+    m_AssetGUID: 6c3f27c1eff1e4aa4bbdfa1826e92871
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
   _isScaledByZone: 0

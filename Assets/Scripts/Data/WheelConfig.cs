@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.AddressableAssets;
 
 namespace VertigoWheel.Data
 {
@@ -18,6 +19,8 @@ namespace VertigoWheel.Data
         [Header("Visual")]
         [SerializeField, FormerlySerializedAs("wheelBaseSprite")] private Sprite _baseSprite;
         [SerializeField, FormerlySerializedAs("wheelIndicatorSprite")] private Sprite _indicatorSprite;
+        [SerializeField] private AssetReferenceSprite _baseSpriteReference;
+        [SerializeField] private AssetReferenceSprite _indicatorSpriteReference;
 
         [Header("Slices")]
         [Tooltip("Reward slices only. The bomb is placed at runtime by the wheel builder.")]
