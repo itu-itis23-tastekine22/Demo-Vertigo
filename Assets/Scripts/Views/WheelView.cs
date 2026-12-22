@@ -1,22 +1,27 @@
-using VertigoWheel.Events;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using VertigoWheel.Core;
+using VertigoWheel.Events;
 
 namespace VertigoWheel.Views
 {
     public class WheelView : MonoBehaviour
     {
-        private const float FullCircleDegrees = 360f;
+        #region Constants
+
+        private const float FULL_CIRCLE_DEGREES = 360f;
+
+        #endregion
+
+        #region Serialized Fields
 
         [Header("Visual Elements")]
         [SerializeField, FormerlySerializedAs("wheelBaseImage")] private Image _baseImage;
         [SerializeField, FormerlySerializedAs("wheelIndicatorImage")] private Image _indicatorImage;
         [SerializeField, FormerlySerializedAs("wheelRotator")] private RectTransform _rotator;
         [SerializeField, FormerlySerializedAs("spinButton")] private Button _spinButton;
-        [SerializeField] private Sprite _bombSprite;
 
         [Header("Slices")]
         [SerializeField, FormerlySerializedAs("slices")] private WheelSliceView[] _sliceViews;
@@ -26,9 +31,16 @@ namespace VertigoWheel.Views
         [SerializeField, FormerlySerializedAs("fullRotations"), Range(1, 15)] private int _fullRotations = 5;
         [SerializeField, FormerlySerializedAs("spinEase")] private Ease _spinEase = Ease.OutQuart;
 
-        private Tween _spinTween;
+        #endregion
+
+        #region Fields
 
         private IEventBus _eventBus;
+        private Tween _spinTween;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -57,6 +69,10 @@ namespace VertigoWheel.Views
             KillSpinTween();
         }
 
+        #endregion
+
+        #region Public API
+
         public void Initialize(IEventBus eventBus)
         {
             _eventBus = eventBus;
@@ -67,28 +83,20 @@ namespace VertigoWheel.Views
             _baseImage.sprite = wheel.Config.BaseSprite;
             _indicatorImage.sprite = wheel.Config.IndicatorSprite;
 
-            int count = Mathf.Min(_sliceViews.Length, wheel.Slices.Count);
+            int visibleSliceCount = Mathf.Min(_sliceViews.Length, wheel.Slices.Count);
 
-            for (int i = 0; i < count; i++)
+            for (int sliceIndex = 0; sliceIndex < visibleSliceCount; sliceIndex++)
             {
-                WheelSlice slice = wheel.Slices[i];
-
-                if (slice.IsBomb)
-                {
-                    _sliceViews[i].ShowBomb(_bombSprite);
-                }
-                else
-                {
-                    _sliceViews[i].ShowReward(slice.Reward.Icon, AmountFormatter.Format(slice.Amount));
-                }
+                ISliceOutcome slice = wheel.Slices[sliceIndex];
+                _sliceViews[sliceIndex].Show(slice.Icon, slice.Amount);
             }
         }
 
         public void PlaySpin(int targetSliceIndex)
         {
-            float sliceAngle = FullCircleDegrees / _sliceViews.Length;
+            float sliceAngle = FULL_CIRCLE_DEGREES / _sliceViews.Length;
             float targetAngle = targetSliceIndex * sliceAngle;
-            float totalRotation = _fullRotations * FullCircleDegrees - targetAngle;
+            float totalRotation = _fullRotations * FULL_CIRCLE_DEGREES - targetAngle;
 
             KillSpinTween();
 
@@ -104,6 +112,10 @@ namespace VertigoWheel.Views
             _spinButton.interactable = isInteractable;
         }
 
+        #endregion
+
+        #region Handlers
+
         private void HandleSpinButtonClicked()
         {
             _eventBus.Publish(new SpinRequestedEvent());
@@ -115,6 +127,10 @@ namespace VertigoWheel.Views
             _eventBus.Publish(new SpinAnimationCompletedEvent());
         }
 
+        #endregion
+
+        #region Helpers
+
         private void KillSpinTween()
         {
             if (_spinTween != null)
@@ -123,5 +139,7 @@ namespace VertigoWheel.Views
                 _spinTween = null;
             }
         }
+
+        #endregion
     }
 }

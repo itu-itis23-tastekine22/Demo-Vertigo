@@ -5,27 +5,42 @@ namespace VertigoWheel.Core
 {
     public sealed class RuntimeWheel
     {
-        public const int NoBombIndex = -1;
+        #region Fields
 
-        private readonly List<WheelSlice> _slices;
+        private readonly ZoneTypeData _zoneType;
+        private readonly WheelConfig _config;
+        private readonly List<ISliceOutcome> _slices;
 
-        public RuntimeWheel(ZoneTypeData zoneType, WheelConfig config, List<WheelSlice> slices, int bombIndex)
+        #endregion
+
+        #region Constructor
+
+        public RuntimeWheel(ZoneTypeData zoneType, WheelConfig config, List<ISliceOutcome> slices)
         {
-            ZoneType = zoneType;
-            Config = config;
+            _zoneType = zoneType;
+            _config = config;
             _slices = slices;
-            BombIndex = bombIndex;
         }
 
-        public ZoneTypeData ZoneType { get; }
+        #endregion
 
-        public WheelConfig Config { get; }
+        #region Properties
 
-        public int BombIndex { get; }
+        public ZoneTypeData ZoneType
+        {
+            get { return _zoneType; }
+        }
 
-        public IReadOnlyList<WheelSlice> Slices
+        public WheelConfig Config
+        {
+            get { return _config; }
+        }
+
+        public IReadOnlyList<ISliceOutcome> Slices
         {
             get { return _slices; }
         }
+
+        #endregion
     }
 }

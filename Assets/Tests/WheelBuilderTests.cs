@@ -7,6 +7,8 @@ namespace VertigoWheel.Tests
 {
     public class WheelBuilderTests
     {
+        #region Setup
+
         private TestAssetFactory _factory;
 
         [SetUp]
@@ -21,6 +23,10 @@ namespace VertigoWheel.Tests
             _factory.DestroyAll();
         }
 
+        #endregion
+
+        #region Bomb Placement
+
         [Test]
         public void Build_ZoneWithBomb_PlacesExactlyOneBombAtRandomIndex()
         {
@@ -32,8 +38,7 @@ namespace VertigoWheel.Tests
 
             RuntimeWheel runtimeWheel = builder.Build(1);
 
-            Assert.AreEqual(3, runtimeWheel.BombIndex);
-            Assert.IsTrue(runtimeWheel.Slices[3].IsBomb);
+            Assert.IsInstanceOf<BombOutcome>(runtimeWheel.Slices[3]);
             Assert.AreEqual(1, CountBombs(runtimeWheel));
         }
 
@@ -48,9 +53,12 @@ namespace VertigoWheel.Tests
 
             RuntimeWheel runtimeWheel = builder.Build(1);
 
-            Assert.AreEqual(RuntimeWheel.NoBombIndex, runtimeWheel.BombIndex);
             Assert.AreEqual(0, CountBombs(runtimeWheel));
         }
+
+        #endregion
+
+        #region Tiers And Amounts
 
         [Test]
         public void Build_MultipleTiers_UsesHighestTierNotAboveZone()
@@ -102,13 +110,17 @@ namespace VertigoWheel.Tests
             Assert.Throws<InvalidOperationException>(() => builder.Build(1));
         }
 
+        #endregion
+
+        #region Helpers
+
         private static int CountBombs(RuntimeWheel runtimeWheel)
         {
             int bombCount = 0;
 
-            for (int i = 0; i < runtimeWheel.Slices.Count; i++)
+            for (int sliceIndex = 0; sliceIndex < runtimeWheel.Slices.Count; sliceIndex++)
             {
-                if (runtimeWheel.Slices[i].IsBomb)
+                if (runtimeWheel.Slices[sliceIndex] is BombOutcome)
                 {
                     bombCount++;
                 }
@@ -116,5 +128,7 @@ namespace VertigoWheel.Tests
 
             return bombCount;
         }
+
+        #endregion
     }
 }

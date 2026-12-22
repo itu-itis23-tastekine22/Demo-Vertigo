@@ -61,22 +61,22 @@ namespace VertigoWheel.Tests
             RuntimeWheel lateWheel = builder.Build(29);
             int comparedSliceCount = 0;
 
-            for (int sliceIndex = 0; sliceIndex < earlyWheel.Slices.Count; sliceIndex++)
+                        for (int sliceIndex = 0; sliceIndex < earlyWheel.Slices.Count; sliceIndex++)
             {
                 if (sliceIndex == BOMB_SLICE_INDEX)
                 {
                     continue;
                 }
 
-                WheelSlice earlySlice = earlyWheel.Slices[sliceIndex];
-                WheelSlice lateSlice = lateWheel.Slices[sliceIndex];
+                RewardOutcome earlyReward = earlyWheel.Slices[sliceIndex] as RewardOutcome;
+                RewardOutcome lateReward = lateWheel.Slices[sliceIndex] as RewardOutcome;
 
-                if (!earlySlice.Reward.IsScaledByZone)
+                if (earlyReward == null || lateReward == null || !earlyReward.Reward.IsScaledByZone)
                 {
                     continue;
                 }
 
-                Assert.Greater(lateSlice.Amount, earlySlice.Amount, $"{earlySlice.Reward.name} did not grow between zone 21 and zone 29.");
+                Assert.Greater(lateReward.Amount, earlyReward.Amount, $"{earlyReward.Reward.name} did not grow between zone 21 and zone 29.");
                 comparedSliceCount++;
             }
 

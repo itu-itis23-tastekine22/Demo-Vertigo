@@ -15,7 +15,18 @@ namespace VertigoWheel.Data
 
         [Header("Reward Scaling")]
         [Tooltip("Multiplier added per zone for rewards that scale with the zone.")]
+
+        [Header("Bomb")]
+        [SerializeField] private Sprite _bombIcon;
         [SerializeField, FormerlySerializedAs("rewardIncreaseRate"), Min(0f)] private float _rewardIncreaseRate = 0.1f;
+
+        #endregion
+        #region Properties
+
+        public Sprite BombIcon
+        {
+            get { return _bombIcon; }
+        }
 
         #endregion
 

@@ -6,8 +6,14 @@ namespace VertigoWheel.Core
 {
     public sealed class WheelBuilder
     {
+        #region Fields
+
         private readonly ZoneSettings _zoneSettings;
         private readonly IRandomProvider _randomProvider;
+
+        #endregion
+
+        #region Constructor
 
         public WheelBuilder(ZoneSettings zoneSettings, IRandomProvider randomProvider)
         {
@@ -25,6 +31,10 @@ namespace VertigoWheel.Core
             _randomProvider = randomProvider;
         }
 
+        #endregion
+
+        #region Public API
+
         public RuntimeWheel Build(int zone)
         {
             ZoneTypeData zoneType = _zoneSettings.GetZoneType(zone);
@@ -40,27 +50,30 @@ namespace VertigoWheel.Core
                 throw new InvalidOperationException(error);
             }
 
-            List<WheelSlice> slices = CreateRewardSlices(config, zone);
-            int bombIndex = RuntimeWheel.NoBombIndex;
+            List<ISliceOutcome> slices = CreateRewardSlices(config, zone);
 
             if (zoneType.HasBomb)
             {
-                bombIndex = _randomProvider.Range(0, slices.Count);
-                slices[bombIndex] = WheelSlice.CreateBomb();
+                int bombSliceIndex = _randomProvider.Range(0, slices.Count);
+                slices[bombSliceIndex] = new BombOutcome(_zoneSettings.BombIcon);
             }
 
-            return new RuntimeWheel(zoneType, config, slices, bombIndex);
+            return new RuntimeWheel(zoneType, config, slices);
         }
 
-        private List<WheelSlice> CreateRewardSlices(WheelConfig config, int zone)
-        {
-            List<WheelSlice> slices = new List<WheelSlice>(config.Slices.Count);
+        #endregion
 
-            for (int i = 0; i < config.Slices.Count; i++)
+        #region Helpers
+
+        private List<ISliceOutcome> CreateRewardSlices(WheelConfig config, int zone)
+        {
+            List<ISliceOutcome> slices = new List<ISliceOutcome>(config.Slices.Count);
+
+            for (int sliceIndex = 0; sliceIndex < config.Slices.Count; sliceIndex++)
             {
-                WheelSliceData sliceData = config.Slices[i];
+                WheelSliceData sliceData = config.Slices[sliceIndex];
                 int amount = GetAmount(sliceData, zone);
-                slices.Add(WheelSlice.CreateReward(sliceData.Data, amount));
+                slices.Add(new RewardOutcome(sliceData.Data, amount));
             }
 
             return slices;
@@ -75,5 +88,7 @@ namespace VertigoWheel.Core
 
             return _zoneSettings.GetScaledAmount(sliceData.Amount, zone);
         }
+
+        #endregion
     }
 }

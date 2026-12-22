@@ -6,9 +6,10 @@ namespace VertigoWheel.Data
     [CreateAssetMenu(fileName = "Reward_New", menuName = "Wheel Game/Reward Data")]
     public class RewardData : ScriptableObject
     {
+        #region Serialized Fields
+
         [Header("Definition")]
         [SerializeField, FormerlySerializedAs("displayName")] private string _displayName;
-        [SerializeField, FormerlySerializedAs("rewardType")] private RewardType _rewardType;
 
         [Header("Visual")]
         [SerializeField, FormerlySerializedAs("icon")] private Sprite _icon;
@@ -17,14 +18,18 @@ namespace VertigoWheel.Data
         [Tooltip("Stackable rewards grow with the zone multiplier. Single items such as weapons, cosmetics and chests must stay off.")]
         [SerializeField, FormerlySerializedAs("scalesWithZone")] private bool _isScaledByZone;
 
+        #endregion
+
+        #region Properties
+
+        public string Id
+        {
+            get { return name; }
+        }
+
         public string DisplayName
         {
             get { return _displayName; }
-        }
-
-        public RewardType Type
-        {
-            get { return _rewardType; }
         }
 
         public Sprite Icon
@@ -36,11 +41,7 @@ namespace VertigoWheel.Data
         {
             get { return _isScaledByZone; }
         }
-        public string Id
-        {
-            get { return name; }
-        }
 
-
+        #endregion
     }
 }
