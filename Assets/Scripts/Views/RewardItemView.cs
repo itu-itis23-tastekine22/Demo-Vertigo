@@ -7,8 +7,14 @@ namespace VertigoWheel.Views
 {
     public class RewardItemView : MonoBehaviour
     {
+        #region Serialized Fields
+
         [SerializeField, FormerlySerializedAs("iconImage")] private Image _iconImage;
         [SerializeField, FormerlySerializedAs("amountText")] private TMP_Text _amountText;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -25,10 +31,16 @@ namespace VertigoWheel.Views
         }
 #endif
 
+        #endregion
+
+        #region Public API
+
         public void Show(Sprite icon, int amount)
         {
             _iconImage.sprite = icon;
             _amountText.text = AmountFormatter.Format(amount);
         }
+
+        #endregion
     }
 }

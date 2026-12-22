@@ -8,10 +8,20 @@ namespace VertigoWheel.Views
 {
     public class RewardsPanelView : MonoBehaviour
     {
+        #region Serialized Fields
+
         [SerializeField] private RewardListView _rewardList;
         [SerializeField, FormerlySerializedAs("leaveButton")] private Button _leaveButton;
 
+        #endregion
+
+        #region Fields
+
         private IEventBus _eventBus;
+
+        #endregion
+
+        #region Unity Lifecycle
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -38,6 +48,10 @@ namespace VertigoWheel.Views
             _leaveButton.onClick.RemoveListener(HandleLeaveButtonClicked);
         }
 
+        #endregion
+
+        #region Public API
+
         public void Initialize(IEventBus eventBus)
         {
             _eventBus = eventBus;
@@ -53,9 +67,15 @@ namespace VertigoWheel.Views
             _leaveButton.interactable = isInteractable;
         }
 
+        #endregion
+
+        #region Handlers
+
         private void HandleLeaveButtonClicked()
         {
             _eventBus.Publish(new LeaveRequestedEvent());
         }
+
+        #endregion
     }
 }
