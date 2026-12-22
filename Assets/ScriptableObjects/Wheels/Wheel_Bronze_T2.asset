@@ -23,7 +23,7 @@ MonoBehaviour:
     _amount: 300
   - _data: {fileID: 11400000, guid: 595c9f118a2284ca1852ffd158bb3a7b, type: 2}
     _amount: 1
-  - _data: {fileID: 11400000, guid: 595c9f118a2284ca1852ffd158bb3a7b, type: 2}
+  - _data: {fileID: 11400000, guid: 70eeab2ee7ecd4d6a8358170c9bd65c8, type: 2}
     _amount: 2
   - _data: {fileID: 11400000, guid: ff8a25bc98941483e9014d858edf56ee, type: 2}
     _amount: 20
